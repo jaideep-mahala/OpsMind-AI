@@ -1,0 +1,44 @@
+# app/main.py
+import psycopg
+import redis
+from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+from qdrant_client import QdrantClient
+
+from app.core.config import settings
+
+app = FastAPI(title="OpsMind AI", version="0.1.0")
+
+
+def check_postgres() -> None:
+    with psycopg.connect(settings.postgres_dsn, connect_timeout=3) as conn:
+        conn.execute("SELECT 1")
+
+
+def check_qdrant() -> None:
+    QdrantClient(url=settings.qdrant_url, timeout=3).get_collections()
+
+
+def check_redis() -> None:
+    redis.Redis.from_url(settings.redis_url, socket_connect_timeout=3).ping()
+
+
+@app.get("/api/v1/health")
+def health():
+    """Liveness: is the API process itself up?"""
+    return {"status": "ok"}
+
+
+@app.get("/api/v1/health/ready")
+def ready():
+    """Readiness: can the API reach every dependency?"""
+    checks = {"postgres": check_postgres, "qdrant": check_qdrant, "redis": check_redis}
+    results, healthy = {}, True
+    for name, fn in checks.items():
+        try:
+            fn()
+            results[name] = "ok"
+        except Exception as e:
+            results[name] = f"error: {type(e).__name__}"
+            healthy = False
+    return JSONResponse(results, status_code=200 if healthy else 503)
