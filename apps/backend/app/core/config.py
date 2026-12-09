@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     postgres_port: int = 5432
     qdrant_url: str = "http://localhost:6333"
     redis_url: str = "redis://localhost:6379/0"
+    minio_endpoint: str = "localhost:9000"
+    minio_root_user: str = "minioadmin"
+    minio_root_password: str = "change_me_too"
+    minio_bucket: str = "opsmind-documents"
 
     @property
     def postgres_dsn(self) -> str:
@@ -20,6 +24,15 @@ class Settings(BaseSettings):
             f"postgresql://{self.postgres_user}:{self.postgres_password}"
             f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
         )
+
+    @property
+    def sqlalchemy_url(self) -> str:
+        from sqlalchemy.engine import URL
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.postgres_user, password=self.postgres_password,
+            host=self.postgres_host, port=self.postgres_port, database=self.postgres_db,
+        ).render_as_string(hide_password=False)
 
 
 settings = Settings()
