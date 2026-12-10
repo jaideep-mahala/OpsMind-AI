@@ -4,10 +4,21 @@ import redis
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from qdrant_client import QdrantClient
+from contextlib import asynccontextmanager
+
+from app.api.v1.router import api_router
+from app.services.storage import object_store
 
 from app.core.config import settings
 
-app = FastAPI(title="OpsMind AI", version="0.1.0")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    object_store.ensure_bucket()
+    yield
+
+app = FastAPI(title="OpsMind AI", version="0.1.0", lifespan=lifespan)
+app.include_router(api_router, prefix="/api/v1")
+
 
 
 def check_postgres() -> None:
@@ -22,6 +33,9 @@ def check_qdrant() -> None:
 def check_redis() -> None:
     redis.Redis.from_url(settings.redis_url, socket_connect_timeout=3).ping()
 
+def check_minio() -> None:
+    object_store.client.bucket_exists(object_store.bucket)
+
 
 @app.get("/api/v1/health")
 def health():
@@ -32,7 +46,7 @@ def health():
 @app.get("/api/v1/health/ready")
 def ready():
     """Readiness: can the API reach every dependency?"""
-    checks = {"postgres": check_postgres, "qdrant": check_qdrant, "redis": check_redis}
+    checks = {"postgres": check_postgres, "qdrant": check_qdrant, "redis": check_redis, "minio": check_minio}
     results, healthy = {}, True
     for name, fn in checks.items():
         try:
