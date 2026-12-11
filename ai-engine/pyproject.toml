@@ -2,7 +2,14 @@
 name = "opsmind-ai"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pymupdf", "beautifulsoup4"]
+dependencies = [
+    "pymupdf",
+    "beautifulsoup4",
+    "torch>=2.15.0",
+    "sentence-transformers>=6.3.0",
+    "qdrant-client>=1.20.0",
+    "numpy>=2.4.6",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -15,3 +22,11 @@ packages = ["src/opsmind_ai"]
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

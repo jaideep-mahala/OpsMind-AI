@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
     "alembic>=1.20.1",
+    "celery[redis]>=5.7.0",
     "fastapi>=0.165.2",
     "minio>=7.2.20",
     "opsmind-ai",
@@ -13,8 +14,15 @@ dependencies = [
     "qdrant-client>=1.20.0",
     "redis>=8.2.0",
     "sqlalchemy>=2.1.10",
+    "torch>=2.15.0",
     "uvicorn[standard]>=0.55.0",
 ]
 
 [tool.uv.sources]
 opsmind-ai = { path = "../../ai-engine", editable = true }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

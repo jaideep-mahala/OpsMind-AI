@@ -1,4 +1,3 @@
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,6 +16,9 @@ class Settings(BaseSettings):
     minio_root_user: str = "minioadmin"
     minio_root_password: str = "change_me_too"
     minio_bucket: str = "opsmind-documents"
+    celery_broker_url: str = "redis://localhost:6379/1"   # db 1, separate from cache on db 0
+    embedding_model: str = "BAAI/bge-small-en-v1.5"       # 384-dim, fast on CPU
+    embedding_device: str | None = None                   # None = auto-detect GPU
 
     @property
     def postgres_dsn(self) -> str:

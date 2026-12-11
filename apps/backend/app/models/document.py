@@ -21,10 +21,12 @@ class DocType(str, enum.Enum):
 
 class DocStatus(str, enum.Enum):
     uploaded = "uploaded"
+    queued = "queued"
     parsing = "parsing"
     parsed = "parsed"
+    indexing = "indexing"
+    indexed = "indexed"
     failed = "failed"
-
 
 class Document(Base):
     __tablename__ = "documents"
@@ -49,3 +51,7 @@ class Document(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+    chunk_strategy: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    chunk_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    embedding_model: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    indexed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

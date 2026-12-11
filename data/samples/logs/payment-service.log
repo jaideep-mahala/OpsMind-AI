@@ -1,0 +1,10 @@
+2026-12-09T10:14:58Z INFO payment-service Authorizing order=ORD-5521 amount=1299.00
+2026-12-09T10:15:03Z WARN payment-service Connection pool nearly exhausted active=15 max=15
+2026-12-09T10:15:33Z ERROR payment-service Failed to authorize payment order=ORD-5521
+Traceback (most recent call last):
+  File "/app/payment/service.py", line 88, in authorize
+    conn = pool.acquire()
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00
+2026-12-09T10:15:34Z ERROR payment-service HTTP 503 returned to api-gateway path=/v1/pay
+2026-12-09T10:15:40Z WARN payment-db slow query detected duration=24.8s query="SELECT * FROM payments_report"
+2026-12-09T10:15:41Z INFO payment-service Authorizing order=ORD-5522 amount=89.00

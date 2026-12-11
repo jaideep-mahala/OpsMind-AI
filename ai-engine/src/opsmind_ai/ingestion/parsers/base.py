@@ -18,6 +18,13 @@ class ParsedDocument:
     sections: list[ParsedSection]
     metadata: dict = field(default_factory=dict)
 
+    @classmethod
+    def from_dict(cls, data: dict) -> "ParsedDocument":
+        return cls(
+            sections=[ParsedSection(**s) for s in data["sections"]],
+            metadata=data.get("metadata", {}),
+        )
+
     @property
     def full_text(self) -> str:
         return "\n\n".join(s.text for s in self.sections)
