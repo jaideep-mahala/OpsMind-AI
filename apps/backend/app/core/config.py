@@ -19,6 +19,14 @@ class Settings(BaseSettings):
     celery_broker_url: str = "redis://localhost:6379/1"   # db 1, separate from cache on db 0
     embedding_model: str = "BAAI/bge-small-en-v1.5"       # 384-dim, fast on CPU
     embedding_device: str | None = None                   # None = auto-detect GPU
+    ollama_base_url: str = "http://localhost:11434"
+    llm_model: str = "qwen3.5:9b"            # use the exact tag from `ollama list`
+    llm_num_ctx: int = 8192
+    llm_timeout_seconds: float = 180.0       # raise to 600 on a CPU-only machine
+    rag_top_k: int = 5
+    rag_candidate_k: int = 20
+    rag_min_score: float = 0.35              # calibrate in Step 3.10
+    rag_max_context_chars: int = 12000
 
     @property
     def postgres_dsn(self) -> str:

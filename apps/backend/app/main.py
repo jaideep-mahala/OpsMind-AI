@@ -6,6 +6,12 @@ from fastapi.responses import JSONResponse
 from qdrant_client import QdrantClient
 from contextlib import asynccontextmanager
 
+import logging
+
+from app.services import ai
+
+logger = logging.getLogger("opsmind")
+
 from app.api.v1.router import api_router
 from app.services.storage import object_store
 
@@ -14,6 +20,10 @@ from app.core.config import settings
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     object_store.ensure_bucket()
+    try:
+        ai.get_vector_store()       # loads the embedding model and ensures the Qdrant collection
+    except Exception:
+        logger.exception("AI stack not ready at startup; will retry on first request")
     yield
 
 app = FastAPI(title="OpsMind AI", version="0.1.0", lifespan=lifespan)
@@ -35,6 +45,9 @@ def check_redis() -> None:
 
 def check_minio() -> None:
     object_store.client.bucket_exists(object_store.bucket)
+
+def check_llm() -> None:
+    ai.get_llm().health() 
 
 
 @app.get("/api/v1/health")

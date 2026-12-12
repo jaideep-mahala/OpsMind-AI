@@ -3,6 +3,7 @@ from functools import lru_cache
 
 from opsmind_ai.embeddings import Embedder, collection_name_for
 from opsmind_ai.vectorstore import VectorStore
+from opsmind_ai.llm import OllamaProvider
 
 from app.core.config import settings
 
@@ -18,3 +19,8 @@ def get_vector_store() -> VectorStore:
     store = VectorStore(settings.qdrant_url, collection_name_for(embedder.model_name), embedder.dim)
     store.ensure_collection()
     return store
+
+@lru_cache(maxsize=1)
+def get_llm() -> OllamaProvider:
+    return OllamaProvider(settings.ollama_base_url, settings.llm_model,
+                          num_ctx=settings.llm_num_ctx, timeout=settings.llm_timeout_seconds)

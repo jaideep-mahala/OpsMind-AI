@@ -149,6 +149,7 @@ dependencies = [
     { name = "alembic" },
     { name = "celery", extra = ["redis"] },
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "minio" },
     { name = "opsmind-ai" },
     { name = "psycopg", extra = ["binary"] },
@@ -167,6 +168,7 @@ requires-dist = [
     { name = "alembic", specifier = ">=1.20.1" },
     { name = "celery", extras = ["redis"], specifier = ">=5.7.0" },
     { name = "fastapi", specifier = ">=0.165.2" },
+    { name = "httpx", specifier = ">=0.29.0" },
     { name = "minio", specifier = ">=7.2.20" },
     { name = "opsmind-ai", editable = "../../ai-engine" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.9" },
@@ -1329,6 +1331,7 @@ version = "0.1.0"
 source = { editable = "../../ai-engine" }
 dependencies = [
     { name = "beautifulsoup4" },
+    { name = "httpx" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pymupdf" },
@@ -1341,6 +1344,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "beautifulsoup4" },
+    { name = "httpx", specifier = ">=0.29.0" },
     { name = "numpy", specifier = ">=2.4.6" },
     { name = "pymupdf" },
     { name = "qdrant-client", specifier = ">=1.20.0" },

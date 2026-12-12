@@ -1,0 +1,58 @@
+# app/schemas/chat.py
+import uuid
+
+from pydantic import BaseModel, Field
+
+from app.models import DocType
+
+
+class ChatRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=2000)
+    doc_types: list[DocType] | None = None
+
+
+class SourceOut(BaseModel):
+    n: int
+    chunk_id: str
+    document_id: str
+    filename: str
+    doc_type: str
+    heading: str | None
+    page: int | None
+    score: float
+    snippet: str
+    cited: bool          # did the answer actually cite this source?
+
+
+class ChatResponse(BaseModel):
+    query_id: uuid.UUID
+    answer: str
+    abstained: bool
+    abstain_reason: str | None
+    sources: list[SourceOut]
+    warnings: list[str]
+    model: str | None
+    prompt_version: str
+    retrieval_ms: int
+    generation_ms: int
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=2, max_length=2000)
+    top_k: int = Field(5, ge=1, le=20)
+    doc_types: list[DocType] | None = None
+
+
+class EvidenceOut(BaseModel):
+    n: int
+    chunk_id: str
+    document_id: str
+    filename: str
+    doc_type: str
+    heading: str | None
+    page: int | None
+    score: float
+    matched_text: str
+    context: str
+    parent_id: str | None
+    meta: dict
