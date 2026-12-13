@@ -1,0 +1,55 @@
+=== why is the payment service returning 503
+0.741 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary
+        'Between 10:12 and 10:51 UTC the payment service returned HTTP 503 for 42% of requests.'
+0.720 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups
+        '- Alert on connection utilisation above 80%\n- Add pool size to the deployment config review checklist'
+0.704 | payment-service.log | None
+        '2026-12-09T10:14:58Z INFO payment-service Authorizing order=ORD-5521 amount=1299.00\n2026-12-09T10:15:03Z WARN payment-service Connection pool nearly e'
+0.700 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline
+        '- 10:12 error rate alert fired on payment-service\n- 10:20 logs show `QueuePool limit of size 5 overflow 10 reached`\n- 10:31 payment-db showed 98% of m'
+0.695 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion
+        '- Date: 2026-09-14\n- Severity: SEV-2\n- Services affected: payment-service, payment-db'
+=== database connection limit reached
+0.712 | payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)
+        'Symptoms: error rate above 5%, log lines containing `connection timeout` or `QueuePool limit reached`.\nLikely cause: database connection pool exhausti'
+0.708 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline
+        '- 10:12 error rate alert fired on payment-service\n- 10:20 logs show `QueuePool limit of size 5 overflow 10 reached`\n- 10:31 payment-db showed 98% of m'
+0.689 | payment-service.log | None
+        '2026-12-09T10:14:58Z INFO payment-service Authorizing order=ORD-5521 amount=1299.00\n2026-12-09T10:15:03Z WARN payment-service Connection pool nearly e'
+0.673 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion
+        '- Date: 2026-09-14\n- Severity: SEV-2\n- Services affected: payment-service, payment-db'
+0.672 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution
+        'Raised pool size to 20 and added a 5 second statement timeout for reporting queries.'
+=== ERR_CONNECTION_REFUSED
+0.768 | payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable
+        'Symptoms: `ERR_CONNECTION_REFUSED` to redis:6379. The service degrades to uncached mode.'
+0.623 | payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)
+        'Symptoms: error rate above 5%, log lines containing `connection timeout` or `QueuePool limit reached`.\nLikely cause: database connection pool exhausti'
+0.623 | payment-service.log | None
+        '2026-12-09T10:14:58Z INFO payment-service Authorizing order=ORD-5521 amount=1299.00\n2026-12-09T10:15:03Z WARN payment-service Connection pool nearly e'
+0.622 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline
+        '- 10:12 error rate alert fired on payment-service\n- 10:20 logs show `QueuePool limit of size 5 overflow 10 reached`\n- 10:31 payment-db showed 98% of m'
+0.590 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion
+        '- Date: 2026-09-14\n- Severity: SEV-2\n- Services affected: payment-service, payment-db'
+=== QueuePool limit of size 5 overflow 10 reached
+0.728 | payment-service.log | None
+        '2026-12-09T10:14:58Z INFO payment-service Authorizing order=ORD-5521 amount=1299.00\n2026-12-09T10:15:03Z WARN payment-service Connection pool nearly e'
+0.727 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline
+        '- 10:12 error rate alert fired on payment-service\n- 10:20 logs show `QueuePool limit of size 5 overflow 10 reached`\n- 10:31 payment-db showed 98% of m'
+0.690 | payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)
+        'Symptoms: error rate above 5%, log lines containing `connection timeout` or `QueuePool limit reached`.\nLikely cause: database connection pool exhausti'
+0.661 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution
+        'Raised pool size to 20 and added a 5 second statement timeout for reporting queries.'
+0.659 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause
+        'The pool was left at the default of 5 after a traffic increase. A slow reporting query held connections for up to 25 seconds, starving checkout reques'
+=== INC-001
+0.722 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution
+        'Raised pool size to 20 and added a 5 second statement timeout for reporting queries.'
+0.715 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups
+        '- Alert on connection utilisation above 80%\n- Add pool size to the deployment config review checklist'
+0.708 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary
+        'Between 10:12 and 10:51 UTC the payment service returned HTTP 503 for 42% of requests.'
+0.708 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion
+        '- Date: 2026-09-14\n- Severity: SEV-2\n- Services affected: payment-service, payment-db'
+0.693 | INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause
+        'The pool was left at the default of 5 after a traffic increase. A slow reporting query held connections for up to 25 seconds, starving checkout reques'
