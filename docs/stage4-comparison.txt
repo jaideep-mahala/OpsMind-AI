@@ -1,0 +1,90 @@
+
+=== why is the payment service returning 503
+  [dense]
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary | score=0.741
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups | score=0.720
+     payment-service.log | None | score=0.704
+  [sparse]
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary | score=4.717
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503) | score=4.193
+     payment-service.log | None | score=2.751
+  [hybrid]
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary | score=0.033
+     payment-service.log | None | score=0.032
+     payment-service-big.log | None | score=0.030
+  [hybrid+rerank]
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary | score=0.996
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion | score=0.940
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution | score=0.928
+
+=== database connection limit reached
+  [dense]
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503) | score=0.712
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline | score=0.708
+     payment-service.log | None | score=0.689
+  [sparse]
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503) | score=14.071
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline | score=12.101
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups | score=8.451
+  [hybrid]
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503) | score=0.033
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline | score=0.032
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution | score=0.031
+  [hybrid+rerank]
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503) | score=0.955
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline | score=0.712
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary | score=0.222
+
+=== ERR_CONNECTION_REFUSED
+  [dense]
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable | score=0.768
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503) | score=0.623
+     payment-service.log | None | score=0.623
+  [sparse]
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable | score=23.674
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503) | score=4.536
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups | score=4.451
+  [hybrid]
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable | score=0.033
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503) | score=0.032
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups | score=0.031
+  [hybrid+rerank]
+     payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable | score=0.980
+     payment-service-big.log | None | score=0.002
+     payment-service-big.log | None | score=0.001
+
+=== QueuePool limit of size 5 overflow 10 reached
+  [dense]
+     payment-service-big.log | None | score=0.752
+     payment-service-big.log | None | score=0.751
+     payment-service-big.log | None | score=0.751
+  [sparse]
+     payment-service-big.log | None | score=29.611
+     payment-service-big.log | None | score=27.832
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline | score=26.247
+  [hybrid]
+     payment-service-big.log | None | score=0.033
+     payment-service-big.log | None | score=0.032
+     payment-service-big.log | None | score=0.031
+  [hybrid+rerank]
+     payment-service-big.log | None | score=0.999
+     payment-service-big.log | None | score=0.999
+     payment-service-big.log | None | score=0.999
+
+=== INC-001
+  [dense]
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution | score=0.722
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups | score=0.715
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary | score=0.708
+  [sparse]
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution | score=14.569
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups | score=14.416
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary | score=14.366
+  [hybrid]
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution | score=0.033
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups | score=0.032
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary | score=0.032
+  [hybrid+rerank]
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion | score=0.991
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution | score=0.981
+     INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups | score=0.974

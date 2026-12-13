@@ -21,10 +21,15 @@ def _types(body: ChatRequest) -> list[str] | None:
     return [t.value for t in body.doc_types] if body.doc_types else None
 
 
+def _window(body: ChatRequest):
+    return (body.time_from, body.time_to) if (body.time_from or body.time_to) else None
+
+
 def _source(e: Evidence, cited: bool) -> SourceOut:
     return SourceOut(n=e.n, chunk_id=e.chunk_id, document_id=e.document_id, filename=e.filename,
                      doc_type=e.doc_type, heading=e.heading, page=e.page,
-                     score=round(e.score, 4), snippet=e.matched_text[:300], cited=cited)
+                     score=round(e.score, 4), snippet=e.matched_text[:300], cited=cited,
+                     dense_score=e.dense_score, rerank_score=e.rerank_score)
 
 
 def _response(query_id, a: RagAnswer) -> ChatResponse:
@@ -45,7 +50,7 @@ def chat(body: ChatRequest, db: Session = Depends(get_db),
          org_id: str = Depends(current_org_id)):
     pipeline = rag.build_pipeline(db, org_id)
     try:
-        answer = pipeline.answer(body.question, org_id, _types(body))
+        answer = pipeline.answer(body.question, org_id, _types(body), _window(body))
     except LLMUnavailable:
         raise HTTPException(503, "LLM server unavailable. Is Ollama running?")
     except LLMError as exc:
@@ -61,7 +66,7 @@ def chat_stream(body: ChatRequest, org_id: str = Depends(current_org_id)):
         with SessionLocal() as db:
             try:
                 pipeline = rag.build_pipeline(db, org_id)
-                prepared = pipeline.prepare(body.question, org_id, _types(body))
+                prepared = pipeline.prepare(body.question, org_id, _types(body), _window(body))
                 yield _sse("sources", {"sources": [_source(e, False).model_dump()
                                                    for e in prepared.evidence]})
                 if prepared.early:

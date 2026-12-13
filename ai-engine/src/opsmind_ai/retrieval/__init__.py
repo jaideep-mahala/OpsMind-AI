@@ -1,5 +1,8 @@
 # retrieval/__init__.py
 from .context_builder import build_context
-from .retriever import Evidence, ParentLookup, Retriever
+from .fusion import rrf_scores
+from .reranker import CrossEncoderReranker
+from .retriever import Candidate, Evidence, ParentLookup, Retriever
 
-__all__ = ["Evidence", "ParentLookup", "Retriever", "build_context"]
+__all__ = ["Evidence", "ParentLookup", "Retriever", "Candidate", "build_context",
+           "rrf_scores", "CrossEncoderReranker"]

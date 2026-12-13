@@ -27,6 +27,12 @@ class Settings(BaseSettings):
     rag_candidate_k: int = 20
     rag_min_score: float = 0.35              # calibrate in Step 3.10
     rag_max_context_chars: int = 12000
+    retrieval_mode: str = "hybrid"                 # dense | sparse | hybrid
+    rrf_k: int = 60
+    rerank_enabled: bool = True
+    rerank_model: str = "BAAI/bge-reranker-base"
+    rerank_candidates: int = 30
+    rag_min_rerank_score: float = 0.05             # calibrate in Step 4.9
 
     @property
     def postgres_dsn(self) -> str:

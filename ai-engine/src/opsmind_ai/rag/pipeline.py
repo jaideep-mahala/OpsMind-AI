@@ -39,14 +39,28 @@ class Prepared:
 
 class RagPipeline:
     def __init__(self, retriever, llm: LLMProvider, *, top_k: int = 5, candidate_k: int = 20,
-                 min_score: float = 0.35, max_context_chars: int = 12000,
-                 max_tokens: int = 800, temperature: float = 0.2):
+                 min_score: float = 0.35, min_rerank_score: float = 0.05,
+                 max_context_chars: int = 12000, max_tokens: int = 800, temperature: float = 0.2):
         self.retriever = retriever
         self.llm = llm
         self.top_k, self.candidate_k = top_k, candidate_k
         self.min_score = min_score
+        self.min_rerank_score = min_rerank_score
         self.max_context_chars = max_context_chars
         self.max_tokens, self.temperature = max_tokens, temperature
+
+    def _passes_gate(self, evidence: list[Evidence]) -> bool:
+        """Is at least one source relevant enough to even ask the LLM?
+        Reranked evidence is judged by the cross-encoder; otherwise by dense cosine."""
+        for e in evidence:
+            if e.rerank_score is not None:
+                if e.rerank_score >= self.min_rerank_score:
+                    return True
+            else:
+                signal = e.dense_score if e.dense_score is not None else e.score
+                if signal >= self.min_score:
+                    return True
+        return False
 
     def _abstained(self, reason: str, evidence: list[Evidence], retrieval_ms: int, *,
                    model=None, prompt_tokens=None, completion_tokens=None,
@@ -58,14 +72,16 @@ class RagPipeline:
             retrieval_ms=retrieval_ms, generation_ms=generation_ms,
         )
 
-    def prepare(self, question: str, org_id: str, doc_types: list[str] | None = None) -> Prepared:
+    def prepare(self, question: str, org_id: str, doc_types: list[str] | None = None,
+                time_window=None) -> Prepared:
         start = time.perf_counter()
         evidence = self.retriever.retrieve(question, org_id, top_k=self.top_k,
-                                           candidate_k=self.candidate_k, doc_types=doc_types)
+                                           candidate_k=self.candidate_k, doc_types=doc_types,
+                                           time_window=time_window)
         retrieval_ms = _ms(start)
         if not evidence:
             return Prepared([], None, retrieval_ms, self._abstained("no_results", [], retrieval_ms))
-        if evidence[0].score < self.min_score:      # gate 1: weak retrieval, don't even ask the LLM
+        if not self._passes_gate(evidence):        # gate 1
             return Prepared(evidence, None, retrieval_ms,
                             self._abstained("low_retrieval_score", evidence, retrieval_ms))
         context, used = build_context(evidence, self.max_context_chars)
@@ -94,8 +110,9 @@ class RagPipeline:
             retrieval_ms=prepared.retrieval_ms, **usage,
         )
 
-    def answer(self, question: str, org_id: str, doc_types: list[str] | None = None) -> RagAnswer:
-        prepared = self.prepare(question, org_id, doc_types)
+    def answer(self, question: str, org_id: str, doc_types: list[str] | None = None,
+               time_window=None) -> RagAnswer:
+        prepared = self.prepare(question, org_id, doc_types, time_window)
         if prepared.early:
             return prepared.early
         result = self.llm.chat(prepared.messages, temperature=self.temperature,

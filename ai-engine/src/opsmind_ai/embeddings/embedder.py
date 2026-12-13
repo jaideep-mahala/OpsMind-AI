@@ -14,7 +14,7 @@ PRESETS = {
 
 def collection_name_for(model_name: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", model_name.split("/")[-1].lower()).strip("-")
-    return f"opsmind-chunks-{slug}"
+    return f"opsmind-chunks-{slug}-v2"      # v2 = named dense + bm25 vectors
 
 
 class Embedder:

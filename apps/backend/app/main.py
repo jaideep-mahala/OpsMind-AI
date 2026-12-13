@@ -22,6 +22,7 @@ async def lifespan(app: FastAPI):
     object_store.ensure_bucket()
     try:
         ai.get_vector_store()       # loads the embedding model and ensures the Qdrant collection
+        ai.get_reranker()
     except Exception:
         logger.exception("AI stack not ready at startup; will retry on first request")
     yield

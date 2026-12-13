@@ -3,7 +3,7 @@ import json
 import uuid
 from datetime import datetime, timezone
 
-from opsmind_ai.embeddings import Embedder
+from opsmind_ai.embeddings import Embedder, SparseEncoder
 from opsmind_ai.ingestion.chunkers import chunk_document, embedding_text
 from opsmind_ai.ingestion.parsers import ParsedDocument
 from opsmind_ai.vectorstore import VectorStore
@@ -24,8 +24,9 @@ def _source_kind(doc: Document) -> str:
     return "prose"
 
 
-def run_ingestion(db: Session, store: ObjectStore, embedder: Embedder, vstore: VectorStore,
-                  org_id: str, doc_id: uuid.UUID, strategy: str = "auto") -> Document:
+def run_ingestion(db: Session, store: ObjectStore, embedder: Embedder, sparse: SparseEncoder,
+                  vstore: VectorStore, org_id: str, doc_id: uuid.UUID,
+                  strategy: str = "auto") -> Document:
     doc = parse_document(db, store, org_id, doc_id)      # Stage 1 function; sets "failed" itself
     if doc.status == DocStatus.failed.value:
         return doc
@@ -42,8 +43,10 @@ def run_ingestion(db: Session, store: ObjectStore, embedder: Embedder, vstore: V
         if not embeddable:
             raise ValueError("No indexable text found (scanned PDF? OCR arrives in Stage 7)")
 
-        # 1. slow, side-effect-free: embeddings
-        vectors = embedder.embed_documents([embedding_text(c, doc.filename) for c in embeddable])
+        # 1. slow, side-effect-free: both embeddings of the same text
+        texts = [embedding_text(c, doc.filename) for c in embeddable]
+        vectors = embedder.embed_documents(texts)
+        sparse_vectors = [sparse.encode_document(t) for t in texts]
 
         # 2. replace the previous index for this document (idempotent re-ingest)
         vstore.delete_document(org_id, doc.id)
@@ -62,7 +65,7 @@ def run_ingestion(db: Session, store: ObjectStore, embedder: Embedder, vstore: V
 
         # 3. write vectors with a payload rich enough to filter and cite later
         points = []
-        for chunk, vector in zip(embeddable, vectors):
+        for chunk, vector, sparse_vec in zip(embeddable, vectors, sparse_vectors):
             payload = {
                 **chunk.meta,
                 "org_id": org_id, "document_id": str(doc.id), "chunk_id": chunk.id,
@@ -72,7 +75,7 @@ def run_ingestion(db: Session, store: ObjectStore, embedder: Embedder, vstore: V
                 "heading": chunk.heading, "page": chunk.page, "text": chunk.text,
                 "embedding_model": embedder.model_name,
             }
-            points.append((chunk.id, vector.tolist(), payload))
+            points.append((chunk.id, vector.tolist(), sparse_vec, payload))
         vstore.upsert(points)
 
         doc.status = DocStatus.indexed.value

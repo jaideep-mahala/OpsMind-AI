@@ -1,5 +1,7 @@
 # app/schemas/chat.py
 import uuid
+from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -9,6 +11,8 @@ from app.models import DocType
 class ChatRequest(BaseModel):
     question: str = Field(min_length=3, max_length=2000)
     doc_types: list[DocType] | None = None
+    time_from: datetime | None = None
+    time_to: datetime | None = None
 
 
 class SourceOut(BaseModel):
@@ -22,6 +26,8 @@ class SourceOut(BaseModel):
     score: float
     snippet: str
     cited: bool          # did the answer actually cite this source?
+    dense_score: float | None
+    rerank_score: float | None
 
 
 class ChatResponse(BaseModel):
@@ -41,6 +47,10 @@ class SearchRequest(BaseModel):
     query: str = Field(min_length=2, max_length=2000)
     top_k: int = Field(5, ge=1, le=20)
     doc_types: list[DocType] | None = None
+    mode: Literal["dense", "sparse", "hybrid"] | None = None
+    rerank: bool | None = None
+    time_from: datetime | None = None
+    time_to: datetime | None = None
 
 
 class EvidenceOut(BaseModel):
@@ -56,3 +66,6 @@ class EvidenceOut(BaseModel):
     context: str
     parent_id: str | None
     meta: dict
+    dense_score: float | None
+    sparse_score: float | None
+    rerank_score: float | None

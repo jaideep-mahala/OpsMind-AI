@@ -24,14 +24,20 @@ def _parent_lookup(db: Session, org_id: str):
 
 
 def build_retriever(db: Session, org_id: str) -> Retriever:
-    return Retriever(ai.get_embedder(), ai.get_vector_store(), _parent_lookup(db, org_id))
+    return Retriever(
+        ai.get_embedder(), ai.get_vector_store(), _parent_lookup(db, org_id),
+        sparse_encoder=ai.get_sparse_encoder(), reranker=ai.get_reranker(),
+        mode=settings.retrieval_mode, rrf_k=settings.rrf_k,
+        rerank_candidates=settings.rerank_candidates,
+    )
 
 
 def build_pipeline(db: Session, org_id: str) -> RagPipeline:
     return RagPipeline(
         build_retriever(db, org_id), ai.get_llm(),
         top_k=settings.rag_top_k, candidate_k=settings.rag_candidate_k,
-        min_score=settings.rag_min_score, max_context_chars=settings.rag_max_context_chars,
+        min_score=settings.rag_min_score, min_rerank_score=settings.rag_min_rerank_score,
+        max_context_chars=settings.rag_max_context_chars,
     )
 
 

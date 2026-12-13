@@ -11,7 +11,7 @@ from app.worker.celery_app import celery_app
 def ingest_document(org_id: str, document_id: str, strategy: str = "auto") -> str:
     with SessionLocal() as db:
         doc = ingestion.run_ingestion(
-            db, object_store, ai.get_embedder(), ai.get_vector_store(),
+            db, object_store, ai.get_embedder(), ai.get_sparse_encoder(), ai.get_vector_store(),
             org_id, uuid.UUID(document_id), strategy,
         )
         return doc.status
