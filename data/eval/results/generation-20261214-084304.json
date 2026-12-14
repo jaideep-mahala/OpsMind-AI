@@ -1,0 +1,445 @@
+[
+  {
+    "id": "q01",
+    "category": "conceptual",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "generation_ms": 85411,
+    "answer": "The payment service is likely returning HTTP 503 errors due to **database connection pool exhaustion**.\n\nEvidence from the logs and incident reports supports this conclusion:\n- At 10:15:03 UTC, the log shows a warning that the \"Connection pool nearly exhausted\" with `active=15 max=15` [1].\n- Shortly after, at 10:15:33 UTC, an error occurred where `QueuePool limit of size 5 overflow 10 reached`, leading to a connection timeout and a failed payment authorization [1].\n- The incident summary confirms that between 10:12 and 10:51 UTC, the service returned HTTP 503 for 42% of requests due to this issue [2][5].\n- The runbook identifies \"database connection pool exhaustion\" as a likely cause when logs show `QueuePool limit reached` or error rates above 5% [3].\n\nThis matches the timeline in which the DB pool size was increased and pods restarted, after which error rates returned to baseline [5].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q02",
+    "category": "exact",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2,
+      3
+    ],
+    "generation_ms": 27379,
+    "answer": "`ERR_CONNECTION_REFUSED` to `redis:6379` indicates that the payment-service cannot reach the Redis instance [1].\n\nWhen this occurs, the payment-service degrades to uncached mode [1]. Since Redis stores session data and rate limits for both the api-gateway and payment-service, a failure here means the payment-service loses its caching capabilities [2][3].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q03",
+    "category": "exact",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      2,
+      3
+    ],
+    "generation_ms": 29656,
+    "answer": "INC-001 was caused by database connection pool exhaustion [3]. Specifically, the pool remained at its default size of 5 connections despite a traffic increase [3]. A slow reporting query held these connections for up to 25 seconds, which starved checkout requests and led to HTTP 503 errors for 42% of traffic between 10:12 and 10:51 UTC [2][3].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q04",
+    "category": "config",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2
+    ],
+    "generation_ms": 21322,
+    "answer": "Based on the provided sources, `DB_POOL_SIZE` is set to **5** in the payment-service deployment configuration [1].\n\nThis value is also reflected in the Python code logic which reads this environment variable and falls back to a default of 5 if not explicitly set [2].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q05",
+    "category": "multi_doc",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "generation_ms": 33394,
+    "answer": "No, the payment service's pool size is **not** configured according to the runbook recommendation.\n\n*   The current `DB_POOL_SIZE` is set to **5** in the deployment configuration [4].\n*   The runbook recommends a `DB_POOL_SIZE` of **20** [1].\n*   Historical logs from incident INC-001 show that raising the pool size from 5 to 20 resolved connection timeout issues [2][3].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q06",
+    "category": "log",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      2
+    ],
+    "generation_ms": 53414,
+    "answer": "When the connection pool was exhausted, the payment service logs contained the following specific entries [2]:\n\n*   **Warning:** `Connection pool nearly exhausted active=15 max=15` at 10:15:03Z.\n*   **Error (Traceback):** `sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00`.\n*   **Error:** `Failed to authorize payment order=ORD-5521`.\n*   **HTTP Response:** `HTTP 503 returned to api-gateway path=/v1/pay`.\n\nAdditionally, a slow query was detected shortly after: `SELECT * FROM payments_report` with a duration of 24.8s [2].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q07",
+    "category": "log",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2
+    ],
+    "generation_ms": 113903,
+    "answer": "Based on the provided sources, here is the information regarding the slow query:\n\n*   **Query:** `SELECT * FROM payments_report` [1]\n*   **Duration:** 24.8 seconds (logged as \"slow query detected duration=24.8s\") [1]\n*   **Context:** This query held connections for up to 25 seconds, contributing to connection pool exhaustion [2].\n\n**Recommended next steps:**\n*   Investigate why the `payments_report` query is running without a timeout or limit.\n*   Consider adding an index on columns used in the `SELECT * FROM payments_report` query if it is intended for reporting but executed frequently.",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q08",
+    "category": "incident",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1
+    ],
+    "generation_ms": 53076,
+    "answer": "INC-001 was resolved by raising the database connection pool size to 20 and adding a 5-second statement timeout for reporting queries [1].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q09",
+    "category": "incident",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      2
+    ],
+    "generation_ms": 77778,
+    "answer": "Based on the provided sources, the following follow-up actions were taken after the incident:\n\n*   **Alerting:** An alert was implemented to trigger when connection utilization exceeds 80% [2].\n*   **Configuration Review:** The pool size was added to the deployment configuration review checklist to prevent future issues [2].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q10",
+    "category": "conceptual",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      3
+    ],
+    "generation_ms": 101929,
+    "answer": "Users are likely experiencing session loss because Redis is evicting session keys due to memory pressure [1]. This occurs when `used_memory` approaches or exceeds the configured `maxmemory` limit, triggering eviction policies like `allkeys-lru` [3].\n\nCommon causes include:\n- The `maxmemory` setting being too low for the current working set of data [3].\n- Keys (such as session tokens) being written without a Time-To-Live (TTL), causing them to persist until evicted [3].\n\nRecommended next steps:\n1. Check memory status with `redis-cli INFO memory` and verify eviction stats via `redis-cli INFO stats | grep evicted_keys` [3].\n2. Review the current `maxmemory` policy and consider raising the limit if appropriate [3].\n3. Identify keys without a TTL using `redis-cli --scan` and add TTLs to prevent indefinite growth [3].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q11",
+    "category": "incident",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      4
+    ],
+    "generation_ms": 80539,
+    "answer": "The root cause of INC-002 was a nightly batch job that wrote 3 million keys without Time-To-Live (TTL) settings. This action filled Redis to its 512MB `maxmemory` limit, triggering the `allkeys-lru` eviction policy and causing live session keys to be evicted [1].\n\n**Recommended next steps:**\n*   Review the nightly batch job logic to ensure new keys have appropriate TTLs set.\n*   Implement an alert when `used_memory` exceeds 80% of `maxmemory` to provide early warning before eviction occurs [4].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q12",
+    "category": "runbook",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2
+    ],
+    "generation_ms": 83286,
+    "answer": "To check if Redis is evicting keys, follow these steps based on the provided sources:\n\n*   Run `redis-cli INFO stats | grep evicted_keys` to view the eviction rate [1].\n*   Alternatively, run `redis-cli INFO memory` to inspect overall memory metrics alongside eviction data [1].\n\n**Recommended next steps:**\n*   Monitor the `evicted_keys` metric over time to confirm if the count is rising [1][2].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q13",
+    "category": "runbook",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      5
+    ],
+    "generation_ms": 118100,
+    "answer": "Based on the provided sources, here is what you should look at regarding high Redis p99 latency:\n\n*   **Check for O(N) commands**: Symptoms of p99 latency above 50 ms often indicate that `KEYS *` or other O(N) commands are being issued by a client [1].\n*   **Inspect the Slowlog**: You should inspect the slow log using `redis-cli SLOWLOG GET 10` to identify specific slow commands [1].\n*   **Verify Memory Pressure**: Check if memory evictions are occurring, which can also impact performance. Look for rising `evicted_keys` and `used_memory` near `maxmemory` [5]. Use `redis-cli INFO memory` and `redis-cli INFO stats | grep evicted_keys` to verify this [5].\n\n**Recommended next steps:**\n1.  Run `redis-cli SLOWLOG GET 10` to identify slow commands.\n2.  Review client applications for usage of `KEYS *` or similar O(N) operations.\n3.  Check memory status with `redis-cli INFO memory` and `redis-cli INFO stats | grep evicted_keys`.",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q14",
+    "category": "conceptual",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1
+    ],
+    "generation_ms": 62914,
+    "answer": "A 502 Bad Gateway from the API gateway usually indicates that the upstream pods are not Ready, often following a bad deployment [1]. This is frequently accompanied by an nginx error log showing `connect() failed (111: Connection refused) while connecting to upstream` [1].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q15",
+    "category": "exact",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      4
+    ],
+    "generation_ms": 99774,
+    "answer": "Based on the provided sources, here is the likely cause for the failure:\n\n*   **Symptom Match**: Requests failing after exactly 60 seconds matches the documented symptom for a specific timeout issue [1].\n*   **Likely Cause**: The `proxy_read_timeout` setting in the API Gateway is set to 60 seconds. When an upstream service hangs (often due to slow database queries), the gateway closes the connection once this limit is reached [1].\n*   **Actionable Insight**: Simply increasing the timeout is not recommended, as it masks the underlying performance issue with the upstream service [1].\n\n**Recommended next steps:**\n1.  Identify the specific upstream service experiencing high latency or hanging requests.\n2.  Investigate and optimize slow queries (e.g., in a database) that are holding connections [4][1].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q16",
+    "category": "incident",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      4,
+      5
+    ],
+    "generation_ms": 95196,
+    "answer": "The checkout outage on 2026-11-05 was caused by a bad deployment of Release 1.15.0 to the `payment-service` [1]. This release crashed on startup because it required a new environment variable, `PAYMENT_API_KEY`, which was missing from the production deployment config [5]. The crash resulted in the service entering a CrashLoopBackOff state and caused the `api-gateway` to return 502 errors for all checkout requests for 18 minutes [1].\n\n**Recommended next steps:**\n*   Review CI/CD pipelines to ensure startup configuration validation is included before deployment [4].\n*   Consider implementing canary rollouts for the `payment-service` to mitigate future impact of bad deployments [4].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q17",
+    "category": "incident",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      4,
+      5
+    ],
+    "generation_ms": 79408,
+    "answer": "The bad payment-service release (version 1.15.0) was fixed by rolling back to version 1.14.2 using the `kubectl rollout undo` command [5].\n\n**Recommended next steps:**\n*   Add a startup config validation step to CI to prevent missing environment variables like `PAYMENT_API_KEY` in future deployments [4].\n*   Implement a canary rollout strategy for `payment-service` to mitigate the impact of bad deployments [4].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q18",
+    "category": "architecture",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "generation_ms": 92353,
+    "answer": "Based on the provided sources, the `api-gateway` depends on the following:\n\n*   **Every backend service**: The documentation explicitly states that `api-gateway` depends on every backend service [1].\n*   **Backend services include**:\n    *   `payment-service` (which handles card payment authorization) [5]\n    *   `order-service` (which creates orders and publishes events) [5]\n    *   `payment-db` (PostgreSQL, used by `payment-service`) [1][5]\n    *   `redis` (used for session caching and rate limiting) [1][3]\n\nThe `api-gateway` itself is an nginx-based service that terminates TLS and routes `/v1/*` requests to these backends [2].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q19",
+    "category": "architecture",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      4
+    ],
+    "generation_ms": 75997,
+    "answer": "If Redis goes down, the following impacts occur based on the provided sources:\n\n*   **Payment Service Degradation**: The `payment-service` will degrade to uncached mode because it depends on Redis [1].\n*   **Session Validation Failure**: The `api-gateway` will be unable to validate sessions, leading to potential user logouts or authentication failures [1].\n*   **Rate Limiting Impact**: Since Redis stores rate limits for both the `api-gateway` and `payment-service`, these services will lose their ability to enforce rate limits [4].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q20",
+    "category": "architecture",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1
+    ],
+    "generation_ms": 86585,
+    "answer": "max_connections on payment-db is 100 [1].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q21",
+    "category": "code",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2
+    ],
+    "generation_ms": 58687,
+    "answer": "The Python function that reads the connection pool size is `get_pool_size()` [1]. It uses a default value of 5, defined as `DEFAULT_POOL_SIZE` at the module level [2].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q22",
+    "category": "config",
+    "answerable": true,
+    "abstained": true,
+    "abstain_reason": "model_insufficient_evidence",
+    "warnings": [],
+    "cited": [],
+    "generation_ms": 63954,
+    "answer": "I couldn't find enough evidence in the knowledge base to answer this reliably. Try rephrasing, or upload the relevant runbooks, logs or incident reports.",
+    "fact_recall": 0.0,
+    "citations_ok": false
+  },
+  {
+    "id": "q23",
+    "category": "config",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1
+    ],
+    "generation_ms": 80439,
+    "answer": "The `payment-service` deployment has **3** replicas [1]. Its memory limit is set to **512Mi** [1].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q24",
+    "category": "config",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1
+    ],
+    "generation_ms": 71857,
+    "answer": "The `payment-service` Kubernetes Service forwards traffic from port **80** to the container's port **8080** [1].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "q25",
+    "category": "conceptual",
+    "answerable": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "warnings": [],
+    "cited": [
+      1,
+      2,
+      3
+    ],
+    "generation_ms": 158167,
+    "answer": "Based on the logs and incident reports, here is what is likely happening:\n\n*   **Connection Pool Exhaustion:** The payment service logs show the connection pool reached its limit (`active=15`, `max=15`) and timed out while trying to acquire a new connection [1]. This resulted in an HTTP 503 error being returned to the API gateway [1].\n*   **Root Cause - Slow Queries:** The exhaustion was likely caused by a slow reporting query (`SELECT * FROM payments_report`) that held database connections for approximately 24.8 seconds, preventing checkout requests from getting access to the pool [1][3].\n*   **Configuration Issue:** The incident report indicates the pool size was left at a default of 5 (or similar low number) after a traffic increase, which is insufficient for the current load [3]. The runbook recommends a pool size of 20 [2].\n\n**Recommended next steps:**\n1.  Kill or optimize the slow reporting query holding connections immediately.\n2.  Increase the database connection pool size (e.g., to 20) in the service configuration [2].\n3.  Restart the affected payment-service pods if necessary to apply new config changes [2].",
+    "fact_recall": 1.0,
+    "citations_ok": true
+  },
+  {
+    "id": "u1",
+    "category": "unanswerable",
+    "answerable": false,
+    "abstained": true,
+    "abstain_reason": "low_retrieval_score",
+    "warnings": [],
+    "cited": [],
+    "generation_ms": 0,
+    "answer": "I couldn't find enough evidence in the knowledge base to answer this reliably. Try rephrasing, or upload the relevant runbooks, logs or incident reports."
+  },
+  {
+    "id": "u2",
+    "category": "unanswerable",
+    "answerable": false,
+    "abstained": true,
+    "abstain_reason": "low_retrieval_score",
+    "warnings": [],
+    "cited": [],
+    "generation_ms": 0,
+    "answer": "I couldn't find enough evidence in the knowledge base to answer this reliably. Try rephrasing, or upload the relevant runbooks, logs or incident reports."
+  },
+  {
+    "id": "u3",
+    "category": "unanswerable",
+    "answerable": false,
+    "abstained": true,
+    "abstain_reason": "low_retrieval_score",
+    "warnings": [],
+    "cited": [],
+    "generation_ms": 0,
+    "answer": "I couldn't find enough evidence in the knowledge base to answer this reliably. Try rephrasing, or upload the relevant runbooks, logs or incident reports."
+  },
+  {
+    "id": "u4",
+    "category": "unanswerable",
+    "answerable": false,
+    "abstained": true,
+    "abstain_reason": "low_retrieval_score",
+    "warnings": [],
+    "cited": [],
+    "generation_ms": 0,
+    "answer": "I couldn't find enough evidence in the knowledge base to answer this reliably. Try rephrasing, or upload the relevant runbooks, logs or incident reports."
+  }
+]

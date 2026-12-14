@@ -1,0 +1,43 @@
+q01  ANSWER  1.0      85411 ms
+q02  ANSWER  1.0      27379 ms
+q03  ANSWER  1.0      29656 ms
+q04  ANSWER  1.0      21322 ms
+q05  ANSWER  1.0      33394 ms
+q06  ANSWER  1.0      53414 ms
+q07  ANSWER  1.0     113903 ms
+q08  ANSWER  1.0      53076 ms
+q09  ANSWER  1.0      77778 ms
+q10  ANSWER  1.0     101929 ms
+q11  ANSWER  1.0      80539 ms
+q12  ANSWER  1.0      83286 ms
+q13  ANSWER  1.0     118100 ms
+q14  ANSWER  1.0      62914 ms
+q15  ANSWER  1.0      99774 ms
+q16  ANSWER  1.0      95196 ms
+q17  ANSWER  1.0      79408 ms
+q18  ANSWER  1.0      92353 ms
+q19  ANSWER  1.0      75997 ms
+q20  ANSWER  1.0      86585 ms
+q21  ANSWER  1.0      58687 ms
+q22  ABSTAIN 0.0      63954 ms
+q23  ANSWER  1.0      80439 ms
+q24  ANSWER  1.0      71857 ms
+q25  ANSWER  1.0     158167 ms
+u1   ABSTAIN -            0 ms
+u2   ABSTAIN -            0 ms
+u3   ABSTAIN -            0 ms
+u4   ABSTAIN -            0 ms
+
+=== Generation summary ===
+answerable questions:       25
+  false-abstain rate:       4%
+  key-fact recall (answered): 1.00
+  citations valid:          100%
+  mean generation:          76.7 s
+unanswerable questions:     4
+  correctly abstained:      100%
+
+Questions to inspect:
+  q22: abstained=True recall=0.0 faithful=None warnings=[]
+
+Saved data/eval/results/generation-20261214-084304.json

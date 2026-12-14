@@ -6,3 +6,7 @@ worker:
 	cd apps/backend && uv run celery -A app.worker.celery_app:celery_app worker --loglevel=info --pool=solo
 test:
 	cd ai-engine && uv run pytest -q
+eval-retrieval:
+	cd apps/backend && PYTHONPATH=. uv run python ../../scripts/run_eval.py --orgs eval-auto --sweep
+eval-generation:
+	cd apps/backend && PYTHONPATH=. uv run python ../../scripts/run_generation_eval.py --limit 6

@@ -1,0 +1,2401 @@
+{
+  "eval-auto / dense": {
+    "rows": [
+      {
+        "id": "q01",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 30.838885000775917,
+        "signal": 0.75009257,
+        "top": [
+          "payment-service.log | None",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary"
+        ],
+        "metrics": {
+          "mrr": 0.16666666666666666,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0
+        }
+      },
+      {
+        "id": "q02",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 31.51866200096265,
+        "signal": 0.8694522,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable",
+          "payment-service.log | None",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q03",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 25.311381999927107,
+        "signal": 0.75049925,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q04",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 29.775147000691504,
+        "signal": 0.8517295,
+        "top": [
+          "payment-deployment.yaml | Deployment/payment-service",
+          "payment-service.log | None",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q05",
+        "category": "multi_doc",
+        "answerable": true,
+        "latency_ms": 31.172267999863834,
+        "signal": 0.73414075,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "payment-service.log | None",
+          "payment-deployment.yaml | Deployment/payment-service"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 0.5,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.9197207891481876
+        }
+      },
+      {
+        "id": "q06",
+        "category": "log",
+        "answerable": true,
+        "latency_ms": 29.922310000983998,
+        "signal": 0.80038524,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "payment-service.log | None",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q07",
+        "category": "log",
+        "answerable": true,
+        "latency_ms": 28.354637001029914,
+        "signal": 0.7287027,
+        "top": [
+          "payment-service.log | None",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q08",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 26.62119500018889,
+        "signal": 0.7300735,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q09",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 27.230242998484755,
+        "signal": 0.7331992,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups",
+          "payment-service.log | None"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q10",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 26.440080000611488,
+        "signal": 0.78622943,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Timeline",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Root cause"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 0.5,
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "hit@3": 1.0,
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "id": "q11",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 28.959813000255963,
+        "signal": 0.68343145,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Root cause",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Follow-ups",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction"
+        ],
+        "metrics": {
+          "mrr": 0.2,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.38685280723454163
+        }
+      },
+      {
+        "id": "q12",
+        "category": "runbook",
+        "answerable": true,
+        "latency_ms": 27.377341000828892,
+        "signal": 0.76764685,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > Memory pressure and evictions",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Timeline",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Root cause"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q13",
+        "category": "runbook",
+        "answerable": true,
+        "latency_ms": 28.078834000552888,
+        "signal": 0.8391583,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > High latency",
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q14",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 26.04505099952803,
+        "signal": 0.7248188,
+        "top": [
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 504 Gateway Timeout",
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 502 Bad Gateway",
+          "api-gateway-runbook.md | API Gateway Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q15",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 25.363646000187146,
+        "signal": 0.83364755,
+        "top": [
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 504 Gateway Timeout",
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 502 Bad Gateway",
+          "payment-service.log | None"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q16",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 28.14756000043417,
+        "signal": 0.71021783,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Resolution"
+        ],
+        "metrics": {
+          "mrr": 0.25,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.43067655807339306
+        }
+      },
+      {
+        "id": "q17",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 26.446562000273843,
+        "signal": 0.68127,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "payment-service.log | None",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)"
+        ],
+        "metrics": {
+          "mrr": 0.25,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.43067655807339306
+        }
+      },
+      {
+        "id": "q18",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 25.26686300006986,
+        "signal": 0.78776944,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "api-gateway-runbook.md | API Gateway Runbook > Overview",
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 504 Gateway Timeout"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q19",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 27.915143000427634,
+        "signal": 0.67906576,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary",
+          "system-overview.md | Demo Platform: Architecture Overview > Services"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q20",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 34.164042001066264,
+        "signal": 0.81567085,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores",
+          "payment-service.log | None",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q21",
+        "category": "code",
+        "answerable": true,
+        "latency_ms": 42.43297799985157,
+        "signal": 0.82155305,
+        "top": [
+          "pool.py | def get_pool_size",
+          "pool.py | module-level code",
+          "pool.py | def create_engine_kwargs"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q22",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 36.90923700014537,
+        "signal": 0.748113,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Overview",
+          "payment-deployment.yaml | Deployment/payment-service",
+          "payment-deployment.yaml | Service/payment-service"
+        ],
+        "metrics": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0
+        }
+      },
+      {
+        "id": "q23",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 32.130744999449234,
+        "signal": 0.7541851,
+        "top": [
+          "payment-deployment.yaml | Deployment/payment-service",
+          "payment-service.log | None",
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q24",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 33.44868800013501,
+        "signal": 0.7216493,
+        "top": [
+          "payment-deployment.yaml | Service/payment-service",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q25",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 40.2664930006722,
+        "signal": 0.7315548,
+        "top": [
+          "payment-service.log | None",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "u1",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 30.428265999944415,
+        "signal": 0.6094346,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > High latency",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Follow-ups",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline"
+        ]
+      },
+      {
+        "id": "u2",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 27.40750799966918,
+        "signal": 0.53863776,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion"
+        ]
+      },
+      {
+        "id": "u3",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 26.961511000990868,
+        "signal": 0.60821027,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Timeline",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Resolution",
+          "Dockerfile | stage builder"
+        ]
+      },
+      {
+        "id": "u4",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 27.60870000020077,
+        "signal": 0.66148823,
+        "top": [
+          "payment-service.log | None",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline"
+        ]
+      }
+    ]
+  },
+  "eval-auto / sparse": {
+    "rows": [
+      {
+        "id": "q01",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 31.168251000053715,
+        "signal": 0.7500926077115488,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ],
+        "metrics": {
+          "mrr": 0.3333333333333333,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.5,
+          "hit@3": 1.0,
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "ndcg@5": 0.3065735963827292
+        }
+      },
+      {
+        "id": "q02",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 35.26828000030946,
+        "signal": 0.8694521962444078,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable",
+          "redis-runbook.md | Redis Runbook > Overview",
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 502 Bad Gateway"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q03",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 28.211799999553477,
+        "signal": 0.750499211598447,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary"
+        ],
+        "metrics": {
+          "mrr": 0.2,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.38685280723454163
+        }
+      },
+      {
+        "id": "q04",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 32.67829600008554,
+        "signal": 0.8517295057292629,
+        "top": [
+          "payment-deployment.yaml | Deployment/payment-service",
+          "pool.py | def get_pool_size",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q05",
+        "category": "multi_doc",
+        "answerable": true,
+        "latency_ms": 48.1714670004294,
+        "signal": 0.7341407204990084,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "pool.py | def get_pool_size",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 0.5,
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "hit@3": 1.0,
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "id": "q06",
+        "category": "log",
+        "answerable": true,
+        "latency_ms": 38.38319199894613,
+        "signal": 0.8003853027421791,
+        "top": [
+          "payment-service.log | None",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q07",
+        "category": "log",
+        "answerable": true,
+        "latency_ms": 33.87784200094757,
+        "signal": 0.7287027731143119,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 504 Gateway Timeout",
+          "payment-service.log | None"
+        ],
+        "metrics": {
+          "mrr": 0.3333333333333333,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.5
+        }
+      },
+      {
+        "id": "q08",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 30.09465400100453,
+        "signal": 0.7300734959905768,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q09",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 32.90990899949975,
+        "signal": 0.733199163579809,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q10",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 29.891533000409254,
+        "signal": 0.7862294313306184,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline",
+          "redis-runbook.md | Redis Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 0.5,
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.8772153153380493
+        }
+      },
+      {
+        "id": "q11",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 36.226688000169815,
+        "signal": 0.6834314538063487,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Root cause",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Follow-ups",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Resolution"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q12",
+        "category": "runbook",
+        "answerable": true,
+        "latency_ms": 32.226477000222076,
+        "signal": 0.7676468784301727,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > Memory pressure and evictions",
+          "redis-runbook.md | Redis Runbook > Troubleshooting > High latency",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Timeline"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q13",
+        "category": "runbook",
+        "answerable": true,
+        "latency_ms": 33.05176000139909,
+        "signal": 0.8391582761555553,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > High latency",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q14",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 31.642025000110152,
+        "signal": 0.7071471895691477,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 502 Bad Gateway",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q15",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 44.47534000064479,
+        "signal": 0.8336475734423507,
+        "top": [
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 504 Gateway Timeout",
+          "api-gateway-runbook.md | API Gateway Runbook > Overview",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q16",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 46.390034000069136,
+        "signal": 0.7102178427314814,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 0.2,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.38685280723454163
+        }
+      },
+      {
+        "id": "q17",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 30.34543399917311,
+        "signal": 0.6812700477883766,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Root cause",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 0.16666666666666666,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0
+        }
+      },
+      {
+        "id": "q18",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 29.67610300038359,
+        "signal": 0.7877694356813857,
+        "top": [
+          "api-gateway-runbook.md | API Gateway Runbook > Overview",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "redis-runbook.md | Redis Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q19",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 29.454450001139776,
+        "signal": 0.6790657343966946,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores",
+          "system-overview.md | Demo Platform: Architecture Overview > Services"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q20",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 31.240493999575847,
+        "signal": 0.8156708747968517,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q21",
+        "category": "code",
+        "answerable": true,
+        "latency_ms": 32.77535000052012,
+        "signal": 0.8215531022365382,
+        "top": [
+          "pool.py | def get_pool_size",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline",
+          "pool.py | module-level code"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q22",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 29.550057000960805,
+        "signal": 0.7481130151204255,
+        "top": [
+          "Dockerfile | stage builder",
+          "Dockerfile | stage runtime",
+          "payment-deployment.yaml | Service/payment-service"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q23",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 34.22047899948666,
+        "signal": 0.7541850903666809,
+        "top": [
+          "payment-deployment.yaml | Deployment/payment-service",
+          "redis-runbook.md | Redis Runbook > Overview",
+          "payment-deployment.yaml | Service/payment-service"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q24",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 32.575639999777195,
+        "signal": 0.7216492887491301,
+        "top": [
+          "payment-deployment.yaml | Service/payment-service",
+          "Dockerfile | stage runtime",
+          "payment-deployment.yaml | Deployment/payment-service"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q25",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 34.37375199973758,
+        "signal": 0.7315548227512674,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 504 Gateway Timeout"
+        ],
+        "metrics": {
+          "mrr": 0.25,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.43067655807339306
+        }
+      },
+      {
+        "id": "u1",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 25.78491500025848,
+        "signal": 0.0,
+        "top": []
+      },
+      {
+        "id": "u2",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 27.399012999012484,
+        "signal": 0.5098331409486954,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Resolution",
+          "payment-service.log | None"
+        ]
+      },
+      {
+        "id": "u3",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 26.09096499872976,
+        "signal": 0.0,
+        "top": []
+      },
+      {
+        "id": "u4",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 27.07919600106834,
+        "signal": 0.6614882530542157,
+        "top": [
+          "payment-service.log | None",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Root cause",
+          "system-overview.md | Demo Platform: Architecture Overview > Services"
+        ]
+      }
+    ]
+  },
+  "eval-auto / hybrid": {
+    "rows": [
+      {
+        "id": "q01",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 32.353975000660284,
+        "signal": 0.75009257,
+        "top": [
+          "payment-service.log | None",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ],
+        "metrics": {
+          "mrr": 0.3333333333333333,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.5,
+          "hit@3": 1.0,
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "ndcg@5": 0.3065735963827292
+        }
+      },
+      {
+        "id": "q02",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 33.354588000293006,
+        "signal": 0.8694522,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable",
+          "redis-runbook.md | Redis Runbook > Overview",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q03",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 28.356050001093536,
+        "signal": 0.75049925,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause"
+        ],
+        "metrics": {
+          "mrr": 0.3333333333333333,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.5
+        }
+      },
+      {
+        "id": "q04",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 33.97934699933103,
+        "signal": 0.8517295,
+        "top": [
+          "payment-deployment.yaml | Deployment/payment-service",
+          "pool.py | def get_pool_size",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q05",
+        "category": "multi_doc",
+        "answerable": true,
+        "latency_ms": 32.92005000002973,
+        "signal": 0.73414075,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 0.5,
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.8772153153380493
+        }
+      },
+      {
+        "id": "q06",
+        "category": "log",
+        "answerable": true,
+        "latency_ms": 34.11083500031964,
+        "signal": 0.80038524,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "payment-service.log | None",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q07",
+        "category": "log",
+        "answerable": true,
+        "latency_ms": 33.14802200111444,
+        "signal": 0.7287027,
+        "top": [
+          "payment-service.log | None",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q08",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 30.242430000726017,
+        "signal": 0.7300735,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q09",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 31.985895000616438,
+        "signal": 0.7331992,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q10",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 30.198002999895834,
+        "signal": 0.78622943,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction",
+          "redis-runbook.md | Redis Runbook > Troubleshooting > Memory pressure and evictions"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 0.5,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.9197207891481876
+        }
+      },
+      {
+        "id": "q11",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 31.946115999744507,
+        "signal": 0.68343145,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Root cause",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Root cause",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q12",
+        "category": "runbook",
+        "answerable": true,
+        "latency_ms": 32.598232000964344,
+        "signal": 0.76764685,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > Memory pressure and evictions",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Timeline",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q13",
+        "category": "runbook",
+        "answerable": true,
+        "latency_ms": 32.769971001471276,
+        "signal": 0.8391583,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > High latency",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Follow-ups",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q14",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 39.75348899984965,
+        "signal": 0.7248188,
+        "top": [
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 502 Bad Gateway",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "api-gateway-runbook.md | API Gateway Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q15",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 32.09922399946663,
+        "signal": 0.83364755,
+        "top": [
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 504 Gateway Timeout",
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 502 Bad Gateway",
+          "api-gateway-runbook.md | API Gateway Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q16",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 34.712675000264426,
+        "signal": 0.71021783,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Resolution"
+        ],
+        "metrics": {
+          "mrr": 0.2,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.38685280723454163
+        }
+      },
+      {
+        "id": "q17",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 30.07223500026157,
+        "signal": 0.68127,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Root cause"
+        ],
+        "metrics": {
+          "mrr": 0.2,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.38685280723454163
+        }
+      },
+      {
+        "id": "q18",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 29.559357000835007,
+        "signal": 0.78776944,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "api-gateway-runbook.md | API Gateway Runbook > Overview",
+          "redis-runbook.md | Redis Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q19",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 30.261513000368723,
+        "signal": 0.67906576,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "system-overview.md | Demo Platform: Architecture Overview > Services",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q20",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 31.12100299949816,
+        "signal": 0.81567085,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q21",
+        "category": "code",
+        "answerable": true,
+        "latency_ms": 34.47086399864929,
+        "signal": 0.82155305,
+        "top": [
+          "pool.py | def get_pool_size",
+          "pool.py | module-level code",
+          "Dockerfile | stage runtime"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q22",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 29.938682000647532,
+        "signal": 0.748113,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Overview",
+          "payment-deployment.yaml | Deployment/payment-service",
+          "payment-deployment.yaml | Service/payment-service"
+        ],
+        "metrics": {
+          "mrr": 0.16666666666666666,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0
+        }
+      },
+      {
+        "id": "q23",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 34.75949399944511,
+        "signal": 0.7541851,
+        "top": [
+          "payment-deployment.yaml | Deployment/payment-service",
+          "payment-deployment.yaml | Service/payment-service",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q24",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 32.97872000075586,
+        "signal": 0.7216493,
+        "top": [
+          "payment-deployment.yaml | Service/payment-service",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "payment-deployment.yaml | Deployment/payment-service"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q25",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 33.93200299979071,
+        "signal": 0.7315548,
+        "top": [
+          "payment-service.log | None",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "u1",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 45.03829599889286,
+        "signal": 0.6094346,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > High latency",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Follow-ups",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline"
+        ]
+      },
+      {
+        "id": "u2",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 29.134858001270914,
+        "signal": 0.53863776,
+        "top": [
+          "payment-service.log | None",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Resolution",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)"
+        ]
+      },
+      {
+        "id": "u3",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 31.744561001687543,
+        "signal": 0.60821027,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Timeline",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Resolution",
+          "Dockerfile | stage builder"
+        ]
+      },
+      {
+        "id": "u4",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 34.846098998968955,
+        "signal": 0.66148823,
+        "top": [
+          "payment-service.log | None",
+          "system-overview.md | Demo Platform: Architecture Overview > Services",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary"
+        ]
+      }
+    ]
+  },
+  "eval-auto / hybrid+rerank": {
+    "rows": [
+      {
+        "id": "q01",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 6485.4337709984975,
+        "signal": 0.9954022169113159,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion"
+        ],
+        "metrics": {
+          "mrr": 0.25,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "ndcg@5": 0.2640681225725909
+        }
+      },
+      {
+        "id": "q02",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 6731.884300999809,
+        "signal": 0.9908011555671692,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable",
+          "redis-runbook.md | Redis Runbook > Overview",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q03",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 5877.397905998805,
+        "signal": 0.9974616765975952,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q04",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 7120.808512001531,
+        "signal": 0.9490399956703186,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "Dockerfile | stage runtime",
+          "payment-deployment.yaml | Deployment/payment-service"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q05",
+        "category": "multi_doc",
+        "answerable": true,
+        "latency_ms": 6934.597776998999,
+        "signal": 0.9866434335708618,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 0.5,
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "hit@3": 1.0,
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "id": "q06",
+        "category": "log",
+        "answerable": true,
+        "latency_ms": 7036.171596000713,
+        "signal": 0.9846405982971191,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution"
+        ],
+        "metrics": {
+          "mrr": 0.25,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.43067655807339306
+        }
+      },
+      {
+        "id": "q07",
+        "category": "log",
+        "answerable": true,
+        "latency_ms": 7026.985967000655,
+        "signal": 0.8981724381446838,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "payment-service.log | None",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ],
+        "metrics": {
+          "mrr": 0.5,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575
+        }
+      },
+      {
+        "id": "q08",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 3825.518485999055,
+        "signal": 0.5898593664169312,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Resolution",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Resolution",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q09",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 7144.365764999748,
+        "signal": 0.867302417755127,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q10",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 6321.892669999215,
+        "signal": 0.736971378326416,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary",
+          "redis-runbook.md | Redis Runbook > Overview",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 0.5,
+          "hit@1": 1.0,
+          "recall@3": 0.5,
+          "hit@3": 1.0,
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "id": "q11",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 6339.363220999076,
+        "signal": 0.9930264949798584,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Root cause",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Resolution",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q12",
+        "category": "runbook",
+        "answerable": true,
+        "latency_ms": 6262.349180000456,
+        "signal": 0.842073380947113,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > Memory pressure and evictions",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Summary",
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Timeline"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q13",
+        "category": "runbook",
+        "answerable": true,
+        "latency_ms": 6318.114386000161,
+        "signal": 0.9853042960166931,
+        "top": [
+          "redis-runbook.md | Redis Runbook > Troubleshooting > High latency",
+          "system-overview.md | Demo Platform: Architecture Overview > Services",
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q14",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 6765.877541000009,
+        "signal": 0.9009535312652588,
+        "top": [
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 502 Bad Gateway",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q15",
+        "category": "exact",
+        "answerable": true,
+        "latency_ms": 6711.7223189998185,
+        "signal": 0.9996546506881714,
+        "top": [
+          "api-gateway-runbook.md | API Gateway Runbook > Troubleshooting > 504 Gateway Timeout",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "api-gateway-runbook.md | API Gateway Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q16",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 6478.19751499992,
+        "signal": 0.9986496567726135,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff)",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Resolution",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Root cause"
+        ],
+        "metrics": {
+          "mrr": 0.3333333333333333,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.5
+        }
+      },
+      {
+        "id": "q17",
+        "category": "incident",
+        "answerable": true,
+        "latency_ms": 6157.411754998975,
+        "signal": 0.32373127341270447,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable"
+        ],
+        "metrics": {
+          "mrr": 0.25,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.43067655807339306
+        }
+      },
+      {
+        "id": "q18",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 5900.33008699902,
+        "signal": 0.9958174824714661,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "api-gateway-runbook.md | API Gateway Runbook > Overview",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q19",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 4064.7985729992797,
+        "signal": 0.9977120161056519,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Dependencies",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable",
+          "redis-runbook.md | Redis Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q20",
+        "category": "architecture",
+        "answerable": true,
+        "latency_ms": 6176.999704999616,
+        "signal": 0.9298622608184814,
+        "top": [
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Timeline",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q21",
+        "category": "code",
+        "answerable": true,
+        "latency_ms": 6963.539156000479,
+        "signal": 0.8679015040397644,
+        "top": [
+          "pool.py | def get_pool_size",
+          "pool.py | def create_engine_kwargs",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q22",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 6441.137286999947,
+        "signal": 0.023795468732714653,
+        "top": [
+          "payment-service-runbook.md | Payment Service Runbook > Overview",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable",
+          "redis-runbook.md | Redis Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0
+        }
+      },
+      {
+        "id": "q23",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 7209.357327999896,
+        "signal": 0.9784672260284424,
+        "top": [
+          "payment-deployment.yaml | Deployment/payment-service",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q24",
+        "category": "config",
+        "answerable": true,
+        "latency_ms": 6517.510785999548,
+        "signal": 0.8172691464424133,
+        "top": [
+          "payment-deployment.yaml | Service/payment-service",
+          "system-overview.md | Demo Platform: Architecture Overview > Services",
+          "redis-runbook.md | Redis Runbook > Overview"
+        ],
+        "metrics": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "hit@1": 1.0,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "id": "q25",
+        "category": "conceptual",
+        "answerable": true,
+        "latency_ms": 6413.364863001334,
+        "signal": 0.03231806308031082,
+        "top": [
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Follow-ups"
+        ],
+        "metrics": {
+          "mrr": 0.125,
+          "recall@1": 0.0,
+          "hit@1": 0.0,
+          "recall@3": 0.0,
+          "hit@3": 0.0,
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0
+        }
+      },
+      {
+        "id": "u1",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 5904.193701999247,
+        "signal": 0.00019435060676187277,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Root cause",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Follow-ups",
+          "payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Connection timeouts (HTTP 503)"
+        ]
+      },
+      {
+        "id": "u2",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 6044.955708999623,
+        "signal": 0.0001353194675175473,
+        "top": [
+          "INC-002-redis-memory-eviction.md | INC-002: Session loss caused by Redis memory eviction > Timeline",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Summary",
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline"
+        ]
+      },
+      {
+        "id": "u3",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 4006.340886999169,
+        "signal": 0.0002076071541523561,
+        "top": [
+          "Dockerfile | stage runtime",
+          "Dockerfile | stage builder",
+          "system-overview.md | Demo Platform: Architecture Overview > Data stores"
+        ]
+      },
+      {
+        "id": "u4",
+        "category": "unanswerable",
+        "answerable": false,
+        "latency_ms": 6617.982050000137,
+        "signal": 0.0005624112673103809,
+        "top": [
+          "INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary",
+          "payment-service-runbook.md | Payment Service Runbook > Overview",
+          "INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause"
+        ]
+      }
+    ]
+  }
+}

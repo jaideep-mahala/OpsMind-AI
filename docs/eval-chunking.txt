@@ -1,0 +1,22 @@
+
+org / config                           hit@1  recall@3  recall@5       mrr    ndcg@5   p50 ms
+eval-auto / hybrid+rerank              0.680     0.760     0.860     0.768     0.765     6532
+eval-fixed / hybrid+rerank             0.680     0.760     0.860     0.768     0.765     6406
+eval-recursive / hybrid+rerank         0.680     0.760     0.860     0.768     0.765     6395
+eval-parent_child / hybrid+rerank      0.720     0.760     0.880     0.788     0.789     4480
+eval-semantic / hybrid+rerank          0.640     0.720     0.820     0.726     0.723     5007
+
+MRR by category (25 answerable questions)
+org / config                       architectur        code  conceptual      config       exact    incident         log   multi_doc     runbook
+eval-auto / hybrid+rerank                 1.00        1.00        0.59        0.62        1.00        0.72        0.38        1.00        1.00
+eval-fixed / hybrid+rerank                1.00        1.00        0.59        0.62        1.00        0.72        0.38        1.00        1.00
+eval-recursive / hybrid+rerank            1.00        1.00        0.59        0.62        1.00        0.72        0.38        1.00        1.00
+eval-parent_child / hybrid+rerank         1.00        1.00        0.59        0.62        1.00        0.72        0.62        1.00        1.00
+eval-semantic / hybrid+rerank             1.00        1.00        0.59        0.38        1.00        0.72        0.35        1.00        1.00
+
+Questions with no relevant result in the top 5 [eval-semantic / hybrid+rerank]
+  q22 (config): payment-service-runbook.md | Payment Service Runbook > Overview || payment-service-runbook.md | Payment Service Runbook > Troubleshooting > Redis unavailable || payment-deployment.yaml | None
+  q23 (config): payment-deployment.yaml | None || payment-deployment.yaml | None || INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Summary
+  q25 (conceptual): INC-001-payment-db-pool.md | INC-001: Payment service 503s caused by database connection pool exhaustion > Root cause || INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Timeline || INC-003-bad-deploy-crashloop.md | INC-003: Checkout outage caused by a bad deployment (CrashLoopBackOff) > Follow-ups
+
+Saved data/eval/results/retrieval-20261214-064019.json
