@@ -2,7 +2,7 @@
 import uuid
 
 from app.db.session import SessionLocal
-from app.services import ai, ingestion
+from app.services import ai, ingestion, investigations
 from app.services.storage import object_store
 from app.worker.celery_app import celery_app
 
@@ -15,3 +15,9 @@ def ingest_document(org_id: str, document_id: str, strategy: str = "auto") -> st
             org_id, uuid.UUID(document_id), strategy,
         )
         return doc.status
+
+
+@celery_app.task(name="run_investigation")
+def run_investigation(org_id: str, investigation_id: str) -> str:
+    with SessionLocal() as db:
+        return investigations.run_investigation(db, org_id, uuid.UUID(investigation_id)).status

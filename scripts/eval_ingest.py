@@ -15,10 +15,10 @@ FOLDER_TYPES = {
 }
 
 
-def corpus_files():
+def corpus_files(include_big: bool = False):
     for folder, doc_type in FOLDER_TYPES.items():
         for path in sorted((ROOT / folder).glob("*")):
-            if path.is_file() and "big" not in path.name and is_supported(path.name):
+            if path.is_file() and (include_big or "big" not in path.name) and is_supported(path.name):
                 yield path, doc_type
 
 
@@ -26,12 +26,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--org", required=True, help="tenant id, e.g. eval-auto")
     parser.add_argument("--strategy", default="auto")
+    parser.add_argument("--include-big", action="store_true")
     args = parser.parse_args()
 
     object_store.ensure_bucket()
     embedder, sparse, vstore = ai.get_embedder(), ai.get_sparse_encoder(), ai.get_vector_store()
     with SessionLocal() as db:
-        for path, doc_type in corpus_files():
+        for path, doc_type in corpus_files(args.include_big):
             doc, _ = documents.upload_document(
                 db, object_store, org_id=args.org, filename=path.name,
                 content_type=mimetypes.guess_type(path.name)[0] or "application/octet-stream",

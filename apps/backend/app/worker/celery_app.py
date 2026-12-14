@@ -9,4 +9,5 @@ celery_app.conf.update(
     worker_prefetch_multiplier=1,     # long jobs: don't hoard tasks
     task_ignore_result=True,          # status lives in Postgres, not the Celery result backend
     broker_connection_retry_on_startup=True,
+    task_routes={"run_investigation": {"queue": "investigations"}},
 )

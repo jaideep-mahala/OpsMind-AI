@@ -1,4 +1,4 @@
-# OpsMind AI: Evaluation Report (Stage 5)
+# OpsMind AI: Evaluation Report (Stages 5–6)
 
 ## Setup
 Corpus: 11 documents (runbooks, incident reports, architecture, logs, configs, code).
@@ -146,3 +146,94 @@ Known gaps:
 - Reranking is kept available for exact/incident-heavy workloads but is off by default because it costs ~6.4 s/query and lowered recall@5 here.
 - The dataset is small and authored by the system's builder; differences under about 5 points are noise. The 25 answerable questions are enough to see large effects (BM25 on identifiers, parent-child on logs, semantic's weakness) but not to rank near-equal configurations.
 - Next: grow the golden set from real queries, widen the unanswerable/hard-negative set, add RAGAS or a faster judge model when hardware allows, and add output-side injection defenses in Stage 8.
+
+## Stage 6: Read-only investigation agent and human approval
+
+### What was built
+- A LangGraph state machine: `triage → hypothesize → investigate → evaluate → (investigate | report) → guard`.
+  The agent can only call four read-only, tenant-scoped tools (`search_knowledge`, `search_incidents`,
+  `search_logs`, `search_configs`); every result is numbered (`E1`, `E2`, ...) so the model cites stable ids.
+- Hard bounds: 2 iterations, 12 tool calls, 900 s. LLM JSON is salvaged from fences/chatter; unknown tools
+  are dropped; searches are de-duplicated. The `guard` node re-checks every citation against the evidence
+  store, downgrades `supported`/`refuted` without a valid id, caps confidence when current logs/configs are
+  missing, flags high-risk actions, and requires human approval for every action.
+- FastAPI: `POST /api/v1/investigations` (202 + queued), `GET` by id/list, and
+  `POST /investigations/{id}/actions/{index}/decision`. Decisions are persisted in `action_decisions` with
+  `decided_by` and an optional note; an out-of-range action returns **409**.
+- Celery routes `run_investigation` to a dedicated `investigations` queue. The API/worker use the same service
+  layer, so the CLI (`scripts/investigate.py`) and the API execute identical agent code.
+- Agent relevance policy: triage keeps a looser floor (`AGENT_TRIAGE_MIN_SCORE=0.67`) to surface leads;
+  investigation evidence uses a stricter floor (`AGENT_MIN_SCORE=0.72`) so an off-topic log chunk cannot
+  confirm a hypothesis. `LLM_TIMEOUT_SECONDS` was raised from 600 to 1800 s because a single 9B call on CPU
+  occasionally exceeds 10 minutes (two full-run `ReadTimeout`s at 600 s).
+
+### API end-to-end (Postgres + Redis + Celery)
+Ran against the real model with the migration applied (`96b5f79efcb5`, head).
+
+| check | result |
+|---|---|
+| `POST /investigations` (DB-pool alert) | **202**, id `dc27296f…`, status `queued` |
+| polling | `queued → running → completed`; trace grew `0 → 3 → 10 → 11 → 13` |
+| root cause | high confidence, `stop_reason=supported_hypothesis`; `QueuePool size 5` insufficient |
+| evidence | 4 current docs: `payment-deployment.yaml`, `payment-service-big.log`, `payment-service-runbook.md`, `pool.py` |
+| cost | 3 LLM calls, 9 tool calls, 6,028 prompt / 1,150 completion tokens |
+| actions | 3 actions, all `requires_approval=true`; risks `medium, medium, low` |
+| decisions | action 0 `approved` with a note; action 1 `rejected`; both `decided_by=local-user` |
+| invalid action 99 | **409** |
+| `psql action_decisions` | 2 rows for the investigation, decisions and notes persisted |
+| Kafka alert (unknown) | `undetermined=true`, low confidence, `no_supported_hypothesis`; 0 evidence, 8 tool calls |
+
+The first Kafka run (with the single 0.67 floor) **invented** a supported cause from a borderline
+payment-service log chunk (dense 0.685). That is the verification hole the split floor addresses: at 0.72 the
+chunk is filtered, no evidence is cited, and `verify_evaluations` keeps the report undetermined. Regression
+tests: `test_toolbox_relevance_floor_drops_offtopic_chunks`, `test_triage_floor_is_looser_than_investigate_floor`.
+`make test` → **54 passed**. The s1 API trace was captured before the floor split (its evidence clears both
+floors); the final config was re-validated through the same service path by `scripts/investigate.py` and the
+eval below (s1 high, 776.7 s). The Kafka API trace is post-split.
+
+### Agent vs RAG evaluation
+Full trace in `docs/eval-agent.txt`; JSON in `data/eval/results/agent-eval-*.json`.
+Scenarios: s1 DB pool (windowed), s2 bad 1.15.0 deploy, s3 Redis logouts, s4 Kafka unknown. Both systems use
+`eval-agent`, the same corpus (including the ~112-chunk big log).
+
+```
+scenario          agent                 conf    evid  invent      sec  llm tool  | RAG       hit     sec
+s1_db_pool        resolved              high    True  False     776.7    3    9  | ANSWER    pool   97.9
+s2_bad_deploy     unresolved            high    True  False     788.5    3    8  | ANSWER    deploy 47.4
+s3_redis_logouts  undetermined          low     True  False     393.9    3    8  | ANSWER    redis  39.0
+s4_unknown        resolved              low     True  False     352.5    3    8  | ABSTAIN   None    0.6
+
+Agent resolved 2/4; invented causes 0/1 unknowns; mean 578s, 12 LLM calls, 33 tool calls
+RAG baseline resolved 4/4
+```
+
+- **s1 (pass).** Same high-confidence, multi-document conclusion as the API run: the YAML pool size, the
+  current QueuePool logs, and the runbook. This is the end-to-end happy path.
+- **s4 (pass).** With no relevant evidence, the agent abstained; RAG also abstained on this alert, and the
+  agent invented no cause.
+- **s2 (miss, genuine reasoning failure).** The corpus has **no current 1.15.0 artifacts**: the only evidence
+  is the historical `INC-003` (2026-11-05), while `payment-deployment.yaml` is `1.14.2` after the documented
+  rollback and `payment-service-big.log` contains only the concurrent pool errors. The agent retrieved the
+  KeyError lead and the rollback config, but refuted the deployment hypothesis and marked the concurrent
+  pool exhaustion as supported at high confidence. The guard cannot catch a *semantically wrong but
+  text-supported* cause; this needs a cause-discrimination check that a supported root cause must explain the
+  alert's stated trigger, not just any co-occurring error.
+- **s3 (conservative abstain).** The corpus has no current Redis logs or configs, only the runbook and
+  `INC-002`. The system prompt says a past incident is a lead, not proof, so the agent asked for current
+  metrics instead of claiming eviction. RAG answered from the runbook. This is the intended safety trade-off,
+  but it is a miss against the scenario's expected resolution and shows the agent needs current telemetry to
+  match RAG on historical-only questions.
+- **RAG 4/4 is not a like-for-like win.** RAG answers from documents without a hypothesis/citation model and
+  executes no approval workflow. The agent's value here is the s4 abstention, citation checks, approval
+  records and no side effects—at ~13x the latency (578 s vs 44 s mean) on CPU.
+
+### Limitations and next steps
+- Add a trigger-aware verification: a supported root cause must account for the alert's recent change
+  (`1.15.0 rollout`) or be downgraded/flagged; consider a small entailment judge or reranker over
+  (hypothesis, evidence) pairs rather than text overlap alone.
+- Add current log/config fixtures for the deploy and Redis scenarios (the big log generator only produces the
+  pool incident) and rerun; the s2/s3 ground truth currently lives only in historical reports.
+- The 9B CPU model is the latency bottleneck (~60–130 s/call). A faster judge/agent model would make the
+  eval cheap enough to run per prompt change.
+- API authentication currently uses the local tenant; production needs tenant/role from the token, and
+  action execution must remain outside the agent (the agent only proposes; humans approve).

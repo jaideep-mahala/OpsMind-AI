@@ -33,6 +33,11 @@ class Settings(BaseSettings):
     rerank_model: str = "BAAI/bge-reranker-base"
     rerank_candidates: int = 30
     rag_min_rerank_score: float = 0.05             # calibrate in Step 4.9
+    agent_max_iterations: int = 2
+    agent_max_tool_calls: int = 12
+    agent_max_seconds: int = 900
+    agent_min_score: float = 0.72                   # strict floor when gathering confirming evidence
+    agent_triage_min_score: float = 0.67            # looser floor for the first-pass lead search
 
     @property
     def postgres_dsn(self) -> str:

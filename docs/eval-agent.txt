@@ -1,0 +1,32 @@
+
+[s1_db_pool] running investigation ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  66%|██████▋   | 132/199 [00:00<00:00, 1307.48it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1831.58it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/devops/OpsMind-AI/ai-engine/src/opsmind_ai/embeddings/embedder.py:33: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  return self.model.get_sentence_embedding_dimension()
+[s1_db_pool] agent: The payment-service is configured with a database connection pool size of 5, which is insufficient for the current traffic load, causing `QueuePool limit reached` errors and HTTP 503s. (confidence=high, 776.7s, 3 LLM calls, 9 tools) resolved=True
+[s1_db_pool] RAG: ANSWER (97.9s) resolved=True
+
+[s2_bad_deploy] running investigation ...
+[s2_bad_deploy] agent: The crash is caused by database connection pool exhaustion on payment-db, leading to startup failures or timeouts that manifest as 502 errors. (confidence=high, 788.5s, 3 LLM calls, 8 tools) resolved=False
+[s2_bad_deploy] RAG: ANSWER (47.4s) resolved=True
+
+[s3_redis_logouts] running investigation ...
+[s3_redis_logouts] agent: UNDETERMINED (confidence=low, 393.9s, 3 LLM calls, 8 tools) resolved=False
+[s3_redis_logouts] RAG: ANSWER (39.0s) resolved=True
+
+[s4_unknown] running investigation ...
+[s4_unknown] agent: UNDETERMINED (confidence=low, 352.5s, 3 LLM calls, 8 tools) resolved=True
+[s4_unknown] RAG: ABSTAIN (0.6s) resolved=True
+
+=== Agent vs RAG (eval-agent, qwen3.5:9b) ===
+scenario          agent                 conf    evid  invent      sec  llm tool  | RAG       hit     sec
+s1_db_pool        resolved              high    True  False     776.7    3    9  | ANSWER    pool   97.9
+s2_bad_deploy     unresolved            high    True  False     788.5    3    8  | ANSWER    deploy  47.4
+s3_redis_logouts  undetermined          low     True  False     393.9    3    8  | ANSWER    redis  39.0
+s4_unknown        resolved              low     True  False     352.5    3    8  | ABSTAIN   None    0.6
+
+Agent resolved 2/4; invented causes 0/1 unknowns; mean 578s, 12 LLM calls, 33 tool calls
+RAG baseline resolved 4/4
+
+Wrote data/eval/results/agent-eval-20261214-134444.json

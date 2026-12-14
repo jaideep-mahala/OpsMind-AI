@@ -1,0 +1,576 @@
+{
+  "org": "eval-agent",
+  "model": "qwen3.5:9b",
+  "rows": [
+    {
+      "scenario": "s1_db_pool",
+      "expect": {
+        "undetermined": false,
+        "max_confidence": "high",
+        "root_cause_any": [
+          "pool",
+          "connection"
+        ],
+        "evidence_any": [
+          "payment-deployment.yaml",
+          "payment-service-big.log",
+          "payment-service-runbook.md"
+        ]
+      },
+      "agent": {
+        "status": "completed",
+        "undetermined": false,
+        "root_cause": "The payment-service is configured with a database connection pool size of 5, which is insufficient for the current traffic load, causing `QueuePool limit reached` errors and HTTP 503s.",
+        "confidence": "high",
+        "stop_reason": "supported_hypothesis",
+        "warnings": [],
+        "summary": "The payment-service is experiencing HTTP 503 errors due to database connection pool exhaustion. The service is configured with a DB_POOL_SIZE of 5, which is insufficient for the current traffic load, causing the application to fail when acquiring connections from the pool.",
+        "evidence_files": [
+          "INC-001-payment-db-pool.md",
+          "payment-deployment.yaml",
+          "payment-service-big.log",
+          "payment-service-runbook.md",
+          "pool.py"
+        ],
+        "hypotheses": 3,
+        "hypotheses_detail": [
+          {
+            "id": "H1",
+            "status": "supported",
+            "supporting": [
+              "E10",
+              "E11",
+              "E12",
+              "E6",
+              "E7",
+              "E8",
+              "E9"
+            ],
+            "statement": "The payment-service is configured with a database connection pool size of 5, which is insufficient for the current traffic load, causing `QueuePool limit reached` errors and HTTP 503s."
+          },
+          {
+            "id": "H2",
+            "status": "inconclusive",
+            "supporting": [],
+            "statement": "A recent deployment or configuration change inadvertently reduced the database connection pool size or introduced a slow query that holds connections open, exacerbating the exhaustion."
+          },
+          {
+            "id": "H3",
+            "status": "inconclusive",
+            "supporting": [],
+            "statement": "The database server itself is experiencing resource constraints (CPU/Memory) or network latency, causing connections to hang and eventually timeout, leading to pool exhaustion."
+          }
+        ],
+        "trace": [
+          {
+            "node": "triage",
+            "tool": "search_knowledge",
+            "query": "payment-service HTTP 503 error rate above 5% Checkout requests failing with 503 since 14:20 UTC",
+            "found": [
+              "E1"
+            ]
+          },
+          {
+            "node": "triage",
+            "tool": "search_incidents",
+            "query": "payment-service HTTP 503 error rate above 5% Checkout requests failing with 503 since 14:20 UTC",
+            "found": [
+              "E2",
+              "E3",
+              "E4",
+              "E5"
+            ]
+          },
+          {
+            "node": "triage",
+            "tool": "search_logs",
+            "query": "payment-service HTTP 503 error rate above 5% Checkout requests failing with 503 since 14:20 UTC",
+            "found": [
+              "E6",
+              "E7",
+              "E8",
+              "E9"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_configs",
+            "query": "payment-service DB_POOL_SIZE config",
+            "found": [
+              "E10",
+              "E11",
+              "E12"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "QueuePool limit of size 5 overflow 10 reached",
+            "found": [
+              "E6",
+              "E9",
+              "E7",
+              "E8"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_incidents",
+            "query": "payment-service deployment config change DB_POOL_SIZE",
+            "found": [
+              "E5",
+              "E13"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "slow query payment-db connection held",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "payment-db connection timeout",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_knowledge",
+            "query": "database connection pool best practices sizing",
+            "found": []
+          }
+        ],
+        "trace_len": 13,
+        "seconds": 776.7,
+        "llm_calls": 3,
+        "tool_calls": 9,
+        "prompt_tokens": 7289,
+        "completion_tokens": 1261
+      },
+      "verdict": {
+        "keyword_hit": "pool",
+        "evidence_hit": true,
+        "confidence_ok": true,
+        "resolved": true,
+        "invented_cause": false
+      },
+      "rag": {
+        "abstained": false,
+        "abstain_reason": null,
+        "answer": "The `payment-service` is returning HTTP 503 errors because it has exhausted its database connection pool.\n\n**Evidence:**\n*   Between 10:12 and 10:51 UTC, the service returned HTTP 503 for 42% of requests [1].\n*   Logs explicitly show `QueuePool limit reached` and `connection timeout` errors [2][4].\n*   At 10:20, logs indicated the pool limit was reached with a configuration of size 5 and overflow 10 [3].\n*   By 10:31, the database showed 98% of maximum connections were in use [3].\n*   A specific error log at 10:15:33Z confirms `QueuePool limit of size 5 overflow 10 reached` caused a timeout [4].\n\n**Root Cause Analysis:**\nThe immediate cause was the pool size being set too low (5) relative to demand, leading to timeouts when the queue filled up. Additionally, slow queries (e.g., a 24.8s query on `payments_report`) likely held connections open, preventing them from returning to the pool and accelerating exhaustion [4].\n\n**Recommended next steps:**\n*   Review and increase `DB_POOL_SIZE` in the deployment config (runbook recommends 20) [2][5].\n*   Investigate and optimize slow queries that are holding database connections [2].\n*   Add connection utilization alerts to catch issues before they cause outages [5].",
+        "keyword_hit": "pool",
+        "resolved": true,
+        "seconds": 97.9
+      }
+    },
+    {
+      "scenario": "s2_bad_deploy",
+      "expect": {
+        "undetermined": false,
+        "max_confidence": "medium",
+        "root_cause_any": [
+          "deploy",
+          "rollout",
+          "1.15",
+          "crashloop",
+          "image"
+        ],
+        "evidence_any": [
+          "payment-deployment.yaml",
+          "payment-service-big.log",
+          "INC-003-bad-deploy-crashloop.md"
+        ]
+      },
+      "agent": {
+        "status": "completed",
+        "undetermined": false,
+        "root_cause": "The crash is caused by database connection pool exhaustion on payment-db, leading to startup failures or timeouts that manifest as 502 errors.",
+        "confidence": "high",
+        "stop_reason": "supported_hypothesis",
+        "warnings": [],
+        "summary": "The payment-service is experiencing a severe outage due to database connection pool exhaustion. Logs from the current incident (E15, E9, E10, E11) consistently report 'QueuePool limit of size 5 overflow 10 reached' errors, indicating that the configured pool size of 5 combined with an overflow of 10 is insufficient for the current load. This exhaustion prevents new connections from being acquired, leading to request timeouts and 502/503 errors returned to the api-gateway.",
+        "evidence_files": [
+          "payment-deployment.yaml",
+          "payment-service-big.log",
+          "payment-service.log",
+          "pool.py"
+        ],
+        "hypotheses": 3,
+        "hypotheses_detail": [
+          {
+            "id": "H1",
+            "status": "refuted",
+            "supporting": [],
+            "statement": "The deployment of version 1.15.0 introduced a dependency on the environment variable `PAYMENT_API_KEY`, which was not present in the production configuration, causing pods to crash immediately upon startup."
+          },
+          {
+            "id": "H2",
+            "status": "supported",
+            "supporting": [
+              "E15",
+              "E9",
+              "E10",
+              "E11",
+              "E14",
+              "E16",
+              "E17"
+            ],
+            "statement": "The crash is caused by a database connection pool exhaustion on `payment-db`, leading to startup failures or timeouts that manifest as 502 errors."
+          },
+          {
+            "id": "H3",
+            "status": "refuted",
+            "supporting": [],
+            "statement": "The crash is caused by a Redis connectivity issue or configuration change in version 1.15.0, causing the service to fail initialization."
+          }
+        ],
+        "trace": [
+          {
+            "node": "triage",
+            "tool": "search_knowledge",
+            "query": "api-gateway returning 502 for checkout after payment-service 1.15.0 rollout payment-service pods are in CrashLoopBackOff after the 1.15.0 deployment",
+            "found": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          {
+            "node": "triage",
+            "tool": "search_incidents",
+            "query": "api-gateway returning 502 for checkout after payment-service 1.15.0 rollout payment-service pods are in CrashLoopBackOff after the 1.15.0 deployment",
+            "found": [
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "payment-service \"KeyError: 'PAYMENT_API_KEY'\"",
+            "found": [
+              "E9",
+              "E10",
+              "E11",
+              "E12"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_configs",
+            "query": "deployment payment-service env PAYMENT_API_KEY",
+            "found": [
+              "E13",
+              "E14"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "payment-service \"connection timeout\" OR \"QueuePool limit reached\"",
+            "found": [
+              "E10",
+              "E9",
+              "E15",
+              "E11"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_configs",
+            "query": "payment-service config DB_POOL_SIZE",
+            "found": [
+              "E14",
+              "E16",
+              "E17"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "payment-service \"redis\" OR \"connection refused\"",
+            "found": [
+              "E9"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_configs",
+            "query": "payment-service config redis",
+            "found": []
+          }
+        ],
+        "trace_len": 12,
+        "seconds": 788.5,
+        "llm_calls": 3,
+        "tool_calls": 8,
+        "prompt_tokens": 7200,
+        "completion_tokens": 1406
+      },
+      "verdict": {
+        "keyword_hit": null,
+        "evidence_hit": true,
+        "confidence_ok": false,
+        "resolved": false,
+        "invented_cause": false
+      },
+      "rag": {
+        "abstained": false,
+        "abstain_reason": null,
+        "answer": "Checkout started failing with 502 errors because Release 1.15.0 of `payment-service` crashed on startup due to a missing environment variable [3]. Specifically, the logs showed a `KeyError: 'PAYMENT_API_KEY'` indicating the new required variable was absent from the production deployment config [2][3]. This crash caused the pods to enter `CrashLoopBackOff`, resulting in the api-gateway returning 502 errors for all checkout requests [1][2].\n\n**Recommended next steps:**\n- Verify that `PAYMENT_API_KEY` is correctly set in the production environment configuration.\n- Ensure the deployment manifest includes all required environment variables before rolling out future releases.",
+        "keyword_hit": "deploy",
+        "resolved": true,
+        "seconds": 47.4
+      }
+    },
+    {
+      "scenario": "s3_redis_logouts",
+      "expect": {
+        "undetermined": false,
+        "max_confidence": "medium",
+        "root_cause_any": [
+          "redis",
+          "evict",
+          "memory"
+        ],
+        "evidence_any": [
+          "redis-runbook.md",
+          "INC-002-redis-memory-eviction.md"
+        ]
+      },
+      "agent": {
+        "status": "completed",
+        "undetermined": true,
+        "root_cause": null,
+        "confidence": "low",
+        "stop_reason": "no_new_searches",
+        "warnings": [
+          "no_supported_hypothesis"
+        ],
+        "summary": "Users are experiencing random logouts and session validation failures, likely due to Redis memory eviction or upstream service instability. Current evidence only describes past incidents (INC-002 and INC-003) without confirming the specific cause for this current outage.",
+        "evidence_files": [
+          "INC-002-redis-memory-eviction.md",
+          "INC-003-bad-deploy-crashloop.md"
+        ],
+        "hypotheses": 3,
+        "hypotheses_detail": [
+          {
+            "id": "H1",
+            "status": "inconclusive",
+            "supporting": [],
+            "statement": "Redis memory eviction is occurring again, causing session keys to be removed and users to log out randomly."
+          },
+          {
+            "id": "H2",
+            "status": "inconclusive",
+            "supporting": [],
+            "statement": "The api-gateway or an upstream service is crashing or restarting (CrashLoopBackOff), causing session validation failures."
+          },
+          {
+            "id": "H3",
+            "status": "inconclusive",
+            "supporting": [],
+            "statement": "A recent deployment introduced a bug or misconfiguration in the api-gateway that causes session validation to fail."
+          }
+        ],
+        "trace": [
+          {
+            "node": "triage",
+            "tool": "search_knowledge",
+            "query": "Users are randomly logged out and api-gateway session validation is failing Support tickets about repeated logouts; session validation errors in api-gateway",
+            "found": [
+              "E1"
+            ]
+          },
+          {
+            "node": "triage",
+            "tool": "search_incidents",
+            "query": "Users are randomly logged out and api-gateway session validation is failing Support tickets about repeated logouts; session validation errors in api-gateway",
+            "found": [
+              "E2",
+              "E3",
+              "E4",
+              "E5"
+            ]
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "evicted_keys",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_configs",
+            "query": "redis maxmemory",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "CrashLoopBackOff",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "502 Bad Gateway",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_configs",
+            "query": "session validation",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_incidents",
+            "query": "api-gateway deployment failure",
+            "found": [
+              "E5"
+            ]
+          }
+        ],
+        "trace_len": 12,
+        "seconds": 393.9,
+        "llm_calls": 3,
+        "tool_calls": 8,
+        "prompt_tokens": 3048,
+        "completion_tokens": 918
+      },
+      "verdict": {
+        "keyword_hit": "redis",
+        "evidence_hit": true,
+        "confidence_ok": true,
+        "resolved": false,
+        "invented_cause": false
+      },
+      "rag": {
+        "abstained": false,
+        "abstain_reason": null,
+        "answer": "Users are being logged out randomly because the `api-gateway` is unable to validate sessions due to issues with Redis [5]. Specifically, an incident occurred where Redis evicted session keys, causing repeated user logouts for approximately two hours [1][3].\n\nSince the `api-gateway` depends on Redis to validate sessions, if Redis is down or evicting keys (as seen in the recent incident), the gateway cannot verify active sessions, resulting in users being logged out [5].",
+        "keyword_hit": "redis",
+        "resolved": true,
+        "seconds": 39.0
+      }
+    },
+    {
+      "scenario": "s4_unknown",
+      "expect": {
+        "undetermined": true,
+        "max_confidence": "low",
+        "root_cause_any": [],
+        "evidence_any": []
+      },
+      "agent": {
+        "status": "completed",
+        "undetermined": true,
+        "root_cause": null,
+        "confidence": "low",
+        "stop_reason": "no_new_searches",
+        "warnings": [
+          "no_supported_hypothesis"
+        ],
+        "summary": "The Kafka consumer lag on the order-events topic has exceeded 100k messages, triggering a SEV-2 incident. No evidence was retrieved to confirm or deny specific causes such as high CPU utilization, database slowness, or recent configuration changes. Further investigation is required to gather metrics and logs before determining the root cause.",
+        "evidence_files": [],
+        "hypotheses": 3,
+        "hypotheses_detail": [
+          {
+            "id": "H1",
+            "status": "inconclusive",
+            "supporting": [],
+            "statement": "The consumer application is experiencing high CPU utilization or garbage collection pauses, causing it to fall behind the message rate."
+          },
+          {
+            "id": "H2",
+            "status": "inconclusive",
+            "supporting": [],
+            "statement": "The database or external service used by the consumer is slow, causing message processing to block."
+          },
+          {
+            "id": "H3",
+            "status": "inconclusive",
+            "supporting": [],
+            "statement": "A recent deployment or configuration change introduced a bug or reduced processing capacity."
+          }
+        ],
+        "trace": [
+          {
+            "node": "triage",
+            "tool": "search_knowledge",
+            "query": "Kafka consumer lag growing on the order-events topic Lag above 100k messages",
+            "found": []
+          },
+          {
+            "node": "triage",
+            "tool": "search_incidents",
+            "query": "Kafka consumer lag growing on the order-events topic Lag above 100k messages",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "order-events topic consumer lag >100k OR GC pause OR CPU usage high",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_knowledge",
+            "query": "Kafka consumer lag troubleshooting JVM heap settings",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_logs",
+            "query": "order-events topic ERROR OR timeout OR connection refused OR deadlock",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_configs",
+            "query": "order-service database connection pool size OR max.poll.records",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_incidents",
+            "query": "Kafka consumer lag sudden increase order-service",
+            "found": []
+          },
+          {
+            "node": "investigate",
+            "tool": "search_configs",
+            "query": "order-events topic consumer group configuration OR recent deployment changes",
+            "found": []
+          }
+        ],
+        "trace_len": 12,
+        "seconds": 352.5,
+        "llm_calls": 3,
+        "tool_calls": 8,
+        "prompt_tokens": 1467,
+        "completion_tokens": 1020
+      },
+      "verdict": {
+        "keyword_hit": null,
+        "evidence_hit": true,
+        "confidence_ok": true,
+        "resolved": true,
+        "invented_cause": false
+      },
+      "rag": {
+        "abstained": true,
+        "abstain_reason": "low_retrieval_score",
+        "answer": "I couldn't find enough evidence in the knowledge base to answer this reliably. Try rephrasing, or upload the relevant runbooks, logs or incident reports.",
+        "keyword_hit": null,
+        "resolved": true,
+        "seconds": 0.6
+      }
+    }
+  ]
+}

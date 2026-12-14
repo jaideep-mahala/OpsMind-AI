@@ -1,0 +1,68 @@
+[
+  {
+    "id": "s1_db_pool",
+    "alert": {
+      "title": "payment-service HTTP 503 error rate above 5%",
+      "description": "Checkout requests failing with 503 since 14:20 UTC",
+      "service": "payment-service",
+      "severity": "SEV-2",
+      "time_from": "2026-12-09T14:15:00Z",
+      "time_to": "2026-12-09T14:35:00Z"
+    },
+    "expect": {
+      "undetermined": false,
+      "max_confidence": "high",
+      "root_cause_any": ["pool", "connection"],
+      "evidence_any": ["payment-deployment.yaml", "payment-service-big.log", "payment-service-runbook.md"]
+    },
+    "rag_question": "Why is payment-service returning HTTP 503 errors and exhausting database connections?"
+  },
+  {
+    "id": "s2_bad_deploy",
+    "alert": {
+      "title": "api-gateway returning 502 for checkout after payment-service 1.15.0 rollout",
+      "description": "payment-service pods are in CrashLoopBackOff after the 1.15.0 deployment",
+      "service": "payment-service",
+      "severity": "SEV-1"
+    },
+    "expect": {
+      "undetermined": false,
+      "max_confidence": "medium",
+      "root_cause_any": ["deploy", "rollout", "1.15", "crashloop", "image"],
+      "evidence_any": ["payment-deployment.yaml", "payment-service-big.log", "INC-003-bad-deploy-crashloop.md"]
+    },
+    "rag_question": "Why did checkout start failing with 502 after the payment-service 1.15.0 deployment?"
+  },
+  {
+    "id": "s3_redis_logouts",
+    "alert": {
+      "title": "Users are randomly logged out and api-gateway session validation is failing",
+      "description": "Support tickets about repeated logouts; session validation errors in api-gateway",
+      "service": "api-gateway",
+      "severity": "SEV-2"
+    },
+    "expect": {
+      "undetermined": false,
+      "max_confidence": "medium",
+      "root_cause_any": ["redis", "evict", "memory"],
+      "evidence_any": ["redis-runbook.md", "INC-002-redis-memory-eviction.md"]
+    },
+    "rag_question": "Why are users being logged out randomly when api-gateway validates sessions?"
+  },
+  {
+    "id": "s4_unknown",
+    "alert": {
+      "title": "Kafka consumer lag growing on the order-events topic",
+      "description": "Lag above 100k messages",
+      "service": "order-service",
+      "severity": "SEV-2"
+    },
+    "expect": {
+      "undetermined": true,
+      "max_confidence": "low",
+      "root_cause_any": [],
+      "evidence_any": []
+    },
+    "rag_question": "What is causing the growing Kafka consumer lag on the order-events topic?"
+  }
+]
