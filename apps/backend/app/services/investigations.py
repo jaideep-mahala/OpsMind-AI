@@ -19,8 +19,9 @@ class InvalidAction(Exception):
     pass
 
 
-def create_investigation(db: Session, org_id: str, alert: dict) -> Investigation:
-    inv = Investigation(org_id=org_id, alert=alert, status="queued")
+def create_investigation(db: Session, org_id: str, alert: dict,
+                         user_id: uuid.UUID | None = None) -> Investigation:
+    inv = Investigation(org_id=org_id, alert=alert, status="queued", created_by=user_id)
     db.add(inv)
     db.commit()
     return inv
@@ -84,7 +85,7 @@ def run_investigation(db: Session, org_id: str, inv_id: uuid.UUID) -> Investigat
 
 
 def record_decision(db: Session, org_id: str, inv_id: uuid.UUID, action_index: int,
-                    decision: str, note: str | None) -> ActionDecision:
+                    decision: str, note: str | None, decided_by: str = "unknown") -> ActionDecision:
     inv = get_investigation(db, org_id, inv_id)
     actions = (inv.report or {}).get("recommended_actions", [])
     if inv.status != "completed" or not (0 <= action_index < len(actions)):
@@ -92,10 +93,10 @@ def record_decision(db: Session, org_id: str, inv_id: uuid.UUID, action_index: i
     row = db.scalar(select(ActionDecision).where(
         ActionDecision.investigation_id == inv_id, ActionDecision.action_index == action_index))
     if row:
-        row.decision, row.note = decision, note
+        row.decision, row.note, row.decided_by = decision, note, decided_by
     else:
         row = ActionDecision(org_id=org_id, investigation_id=inv_id, action_index=action_index,
-                             decision=decision, note=note)
+                             decision=decision, note=note, decided_by=decided_by)
         db.add(row)
     db.commit()
     return row

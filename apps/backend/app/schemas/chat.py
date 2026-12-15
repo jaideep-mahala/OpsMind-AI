@@ -28,6 +28,7 @@ class SourceOut(BaseModel):
     cited: bool          # did the answer actually cite this source?
     dense_score: float | None
     rerank_score: float | None
+    modality: str | None = None
 
 
 class ChatResponse(BaseModel):
@@ -69,3 +70,15 @@ class EvidenceOut(BaseModel):
     dense_score: float | None
     sparse_score: float | None
     rerank_score: float | None
+
+class HistoryItem(BaseModel):
+    id: uuid.UUID
+    question: str
+    abstained: bool
+    created_at: datetime
+    feedback: int | None
+
+
+class FeedbackIn(BaseModel):
+    rating: Literal[1, -1]
+    note: str | None = None

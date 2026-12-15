@@ -5,13 +5,15 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.deps import current_org_id, get_db
+from app.core.ratelimit import limit_user
 from app.schemas.chat import EvidenceOut, SearchRequest
 from app.services import rag
 
 router = APIRouter(prefix="/retrieval", tags=["retrieval"])
 
 
-@router.post("/search", response_model=list[EvidenceOut])
+@router.post("/search", response_model=list[EvidenceOut],
+             dependencies=[Depends(limit_user("search", 60))])
 def search(body: SearchRequest, db: Session = Depends(get_db),
            org_id: str = Depends(current_org_id)):
     retriever = rag.build_retriever(db, org_id)

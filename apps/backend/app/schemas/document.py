@@ -23,6 +23,7 @@ class DocumentOut(BaseModel):
     chunk_strategy: str | None
     chunk_count: int | None
     embedding_model: str | None
+    parse_info: dict
 
 
 class UploadResponse(BaseModel):

@@ -3,11 +3,13 @@ set -euo pipefail
 API=${API:-http://localhost:8000/api/v1}
 
 upload() {
-  curl -s -F "file=@$1" -F "doc_type=$2" "$API/documents/upload" \
+  curl -s -H "Authorization: Bearer ${TOKEN:?set TOKEN first}" \
+    -F "file=@$1" -F "doc_type=$2" "$API/documents/upload" \
     | python3 -c 'import sys, json; print(json.load(sys.stdin)["document"]["id"])'
 }
 ingest() {
-  curl -s -X POST "$API/knowledge/ingest" -H "Content-Type: application/json" \
+  curl -s -X POST "$API/knowledge/ingest" -H "Authorization: Bearer ${TOKEN:?set TOKEN first}" \
+       -H "Content-Type: application/json" \
        -d "{\"document_id\":\"$1\"}" > /dev/null
 }
 

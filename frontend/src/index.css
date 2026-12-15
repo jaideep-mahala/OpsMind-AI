@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+body { @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100; }
+
+/* Tailwind's reset removes list and code styling, so rendered markdown needs these. */
+.md p { margin: 0.5rem 0; }
+.md ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+.md ol { list-style: decimal; padding-left: 1.25rem; margin: 0.5rem 0; }
+.md h1, .md h2, .md h3 { font-weight: 600; margin: 0.75rem 0 0.25rem; }
+.md code { background: rgb(100 116 139 / 0.18); padding: 0.1rem 0.3rem; border-radius: 0.25rem; font-size: 0.85em; }
+.md pre { overflow-x: auto; background: #0f172a; color: #e2e8f0; padding: 0.75rem; border-radius: 0.5rem; margin: 0.5rem 0; }
+.md pre code { background: transparent; padding: 0; }
+.md a { color: #4f46e5; text-decoration: underline; }
+.md blockquote { border-left: 3px solid #f59e0b; padding: 0.25rem 0.75rem; margin: 0.75rem 0; background: rgb(245 158 11 / 0.1); border-radius: 0.25rem; }

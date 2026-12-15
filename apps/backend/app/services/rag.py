@@ -41,9 +41,10 @@ def build_pipeline(db: Session, org_id: str) -> RagPipeline:
     )
 
 
-def log_query(db: Session, org_id: str, question: str, answer: RagAnswer) -> RagQuery:
+def log_query(db: Session, org_id: str, question: str, answer: RagAnswer,
+              user_id: uuid.UUID | None = None) -> RagQuery:
     row = RagQuery(
-        org_id=org_id, question=question, answer=answer.answer, abstained=answer.abstained,
+        org_id=org_id, user_id=user_id, question=question, answer=answer.answer, abstained=answer.abstained,
         abstain_reason=answer.abstain_reason, model=answer.model,
         prompt_version=answer.prompt_version, embedding_model=ai.get_embedder().model_name,
         source_chunk_ids=[e.chunk_id for e in answer.evidence], cited_numbers=answer.cited,

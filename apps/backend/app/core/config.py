@@ -39,6 +39,14 @@ class Settings(BaseSettings):
     agent_min_score: float = 0.72                   # strict floor when gathering confirming evidence
     agent_triage_min_score: float = 0.67            # looser floor for the first-pass lead search
 
+    jwt_secret: str = ""
+    jwt_algorithm: str = "HS256"
+    access_token_minutes: int = 15
+    refresh_token_days: int = 7
+    cookie_secure: bool = False          # True behind HTTPS (Stage 10)
+    allow_signup: bool = True            # False once your organizations exist, in production
+    rate_limit_enabled: bool = True
+
     @property
     def postgres_dsn(self) -> str:
         return (

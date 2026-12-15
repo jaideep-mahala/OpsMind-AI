@@ -16,9 +16,11 @@ from app.api.v1.router import api_router
 from app.services.storage import object_store
 
 from app.core.config import settings
+from app.core import security
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    security.assert_configured()
     object_store.ensure_bucket()
     try:
         ai.get_vector_store()       # loads the embedding model and ensures the Qdrant collection

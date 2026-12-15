@@ -14,6 +14,9 @@ class RagQuery(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     org_id: Mapped[str] = mapped_column(String(64), index=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True, index=True)
+    feedback: Mapped[int | None] = mapped_column(Integer, nullable=True)     # +1 / -1
+    feedback_note: Mapped[str | None] = mapped_column(Text, nullable=True)
     question: Mapped[str] = mapped_column(Text)
     answer: Mapped[str] = mapped_column(Text)
     abstained: Mapped[bool] = mapped_column(Boolean, default=False)

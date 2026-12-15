@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from opsmind_ai.llm import LLMProvider, Message
 from opsmind_ai.retrieval import Evidence, build_context
+from opsmind_ai.safety import apply_output_guards
 
 from .citations import strip_thinking, validate_citations
 from .prompts import ABSTAIN_MESSAGE, ABSTAIN_TOKEN, PROMPT_VERSION, build_messages
@@ -98,8 +99,9 @@ class RagPipeline:
         if text.upper().startswith(ABSTAIN_TOKEN):   # gate 2: the model says evidence is insufficient
             return self._abstained("model_insufficient_evidence", prepared.evidence,
                                    prepared.retrieval_ms, **usage)
+        text, guard_warnings = apply_output_guards(text, prepared.evidence)
         check = validate_citations(text, len(prepared.evidence))
-        warnings = []
+        warnings = list(guard_warnings)
         if check.invalid:
             warnings.append(f"invalid_citation_numbers:{check.invalid}")
         if not check.cited:

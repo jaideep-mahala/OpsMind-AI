@@ -1,14 +1,12 @@
 import re
 
+from opsmind_ai.safety import HIGH_RISK as _HIGH
+
 from .tools import TOOL_SPECS
 
 STATUSES = {"supported", "refuted", "inconclusive"}
 CONF = ("low", "medium", "high")
 
-_HIGH = re.compile(
-    r"kubectl\s+delete|rm\s+-rf|drop\s+(table|database)|\btruncate\b|delete\s+from|"
-    r"terraform\s+destroy|helm\s+(uninstall|delete)|flush(all|db)|docker\s+system\s+prune|--force",
-    re.IGNORECASE)
 _MEDIUM = re.compile(
     r"\b(restart|roll\s?back|rollout|scale|redeploy|deploy|raise|increase|decrease|patch|apply|"
     r"kill|failover|evict|flush|reload|drain|cordon)\b", re.IGNORECASE)

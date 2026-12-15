@@ -1,6 +1,7 @@
 # app/services/documents.py
 import hashlib
 import json
+import logging
 import uuid
 from dataclasses import asdict
 
@@ -10,6 +11,8 @@ from sqlalchemy.orm import Session
 
 from app.models import DocStatus, Document
 from app.services.storage import ObjectStore
+
+logger = logging.getLogger("opsmind")
 
 
 class DocumentNotFound(Exception):
@@ -60,12 +63,32 @@ def get_document(db: Session, org_id: str, doc_id: uuid.UUID) -> Document:
     return doc
 
 
-def list_documents(db: Session, org_id: str, limit: int, offset: int) -> list[Document]:
-    stmt = (
-        select(Document).where(Document.org_id == org_id)
-        .order_by(Document.created_at.desc()).limit(limit).offset(offset)
-    )
-    return list(db.scalars(stmt))
+def list_documents(db: Session, org_id: str, limit: int, offset: int, status=None,
+                   doc_type=None, q=None) -> list[Document]:
+    stmt = select(Document).where(Document.org_id == org_id)
+    if status:
+        stmt = stmt.where(Document.status == status)
+    if doc_type:
+        stmt = stmt.where(Document.doc_type == doc_type)
+    if q:
+        stmt = stmt.where(Document.filename.icontains(q, autoescape=True))
+    return list(db.scalars(stmt.order_by(Document.created_at.desc()).limit(limit).offset(offset)))
+
+
+def delete_document(db: Session, store: ObjectStore, vstore, org_id: str, doc_id: uuid.UUID) -> str:
+    """Order matters: index first (a leftover vector would keep serving this document's text in
+    answers), then the database row (chunks cascade), then the files (an orphan file is harmless)."""
+    doc = get_document(db, org_id, doc_id)
+    filename, keys = doc.filename, [k for k in (doc.storage_key, doc.parsed_key) if k]
+    vstore.delete_document(org_id, doc.id)
+    db.delete(doc)
+    db.commit()
+    for key in keys:
+        try:
+            store.remove(key)
+        except Exception:
+            logger.warning("could not remove object %s", key)
+    return filename
 
 
 def parse_document(db: Session, store: ObjectStore, org_id: str, doc_id: uuid.UUID) -> Document:

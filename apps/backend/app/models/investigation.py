@@ -13,6 +13,7 @@ class Investigation(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     org_id: Mapped[str] = mapped_column(String(64), index=True)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
     status: Mapped[str] = mapped_column(String(16), default="queued", index=True)  # queued|running|completed|failed
     alert: Mapped[dict] = mapped_column(JSONB)
     hypotheses: Mapped[list] = mapped_column(JSONB, default=list)

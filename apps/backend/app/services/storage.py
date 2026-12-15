@@ -33,5 +33,8 @@ class ObjectStore:
             response.close()
             response.release_conn()
 
+    def remove(self, key: str) -> None:
+        self.client.remove_object(self.bucket, key)
+
 
 object_store = ObjectStore()
